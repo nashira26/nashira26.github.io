@@ -361,9 +361,9 @@ export const SITE_CONTENT = {
 					rightLabel: "AI agent · hackathon",
 					accentBadge: "🥉 3rd place · WAI Hackathon 2026",
 					description:
-						"One portal for Ontario's fragmented child-care waitlists, built with Team Coalesce for the Women in AI Canada Hackathon 2026, where we placed 3rd. A full-stack app with separate parent and child-care-centre portals, session-based authentication and role-based data access across 1,102 licensed Ontario centres, with deterministic search ranking and end-to-end Playwright tests. A RAG pipeline over centre handbooks and the 283-page provincial licensing manual (PDF/HTML ingestion, heading-aware chunking, Gemini embeddings, MongoDB Atlas Vector Search with metadata filtering) grounds answers in cited sources. A Gemini tool-calling agent orchestrates document retrieval and application-data queries, with server-enforced data scoping and refusal of unsupported queries.",
+						"One portal for Ontario's fragmented child-care waitlists, built with Team Coalesce for the Women in AI Canada Hackathon 2026, where we placed 3rd. A full-stack app with separate parent and child-care-centre portals, session-based authentication and role-based data access across 1,102 licensed Ontario centres, with deterministic search ranking. A RAG pipeline over centre handbooks and the 283-page provincial licensing manual (heading-aware chunking, Gemini embeddings, MongoDB Atlas Vector Search) grounds answers in cited sources. A Gemini tool-calling agent combines document retrieval and application-data queries, with guardrails enforced in code: every quote is checked word for word against its source, and questions about waitlist positions or predictions are refused by a rule before reaching the model. An evaluation suite, a red-team check and about 200 unit tests measure it, and the document search is also available as a read-only MCP server for assistants like Claude Desktop.",
 					keyResult:
-						"citation quote verification · rule-based validation · fallback-model retries · rate limiting · personal-data minimisation",
+						"Correct refusals 7/10 → 10/10 (3 runs) · red-team 6/10 → 8/10 safe · cited quotes 100% verbatim",
 					tags: [
 						"TypeScript",
 						"React",
@@ -371,6 +371,7 @@ export const SITE_CONTENT = {
 						"MongoDB Atlas Vector Search",
 						"Gemini",
 						"RAG",
+						"MCP",
 						"Playwright",
 					],
 					href: "https://github.com/nashira26/CareQ",
@@ -586,19 +587,13 @@ export const SITE_CONTENT = {
 			id: "now",
 			title: "Currently working on",
 			icon: "hourglass",
-			lastUpdated: "November 2026",
+			lastUpdated: "December 2026",
 			items: [
-				{
-					title: "CareQ evaluation",
-					description:
-						"Building a 40–60 question test set to measure retrieval accuracy, citation correctness and whether the assistant refuses when it should.",
-					status: "In progress",
-				},
 				{
 					title: "CareQ with LangGraph",
 					description:
 						"Rebuilding CareQ's assistant as a LangGraph workflow and comparing it with my hand-built agent on the same test set.",
-					status: "Up next",
+					status: "In Progress",
 				},
 				{
 					title: "Predictive maintenance",
@@ -852,9 +847,9 @@ export const SITE_CONTENT = {
 						"embeddings",
 						"vector search (MongoDB Atlas)",
 						"LLM agents & function calling",
+						"Model Context Protocol (MCP)",
 						"prompt engineering",
 						"Gemini API",
-
 						"guardrails",
 					],
 				},
