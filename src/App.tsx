@@ -41,9 +41,8 @@ function getInitialTheme(): boolean {
 	if (typeof window === "undefined") return false;
 	try {
 		const saved = localStorage.getItem(THEME_STORAGE_KEY);
-		if (saved === "dark") return true;
-		if (saved === "light") return false;
-		return window.matchMedia("(prefers-color-scheme: dark)").matches;
+		// New visitors always start in light; only a saved toggle choice changes that.
+		return saved === "dark";
 	} catch {
 		return false;
 	}
@@ -79,22 +78,6 @@ export default function App() {
 			root.classList.remove("dark");
 		}
 	}, [isDark]);
-
-	// Listen to OS color-scheme changes if user hasn't explicitly chosen a theme
-	useEffect(() => {
-		const mql = window.matchMedia("(prefers-color-scheme: dark)");
-		const handleChange = (e: MediaQueryListEvent) => {
-			try {
-				if (!localStorage.getItem(THEME_STORAGE_KEY)) {
-					setIsDark(e.matches);
-				}
-			} catch {
-				setIsDark(e.matches);
-			}
-		};
-		mql.addEventListener("change", handleChange);
-		return () => mql.removeEventListener("change", handleChange);
-	}, []);
 
 	// Sync accent attribute on <html>
 	useEffect(() => {
