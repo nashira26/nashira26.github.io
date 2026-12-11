@@ -92,8 +92,7 @@ export const ToolboxSection: React.FC<ToolboxSectionProps> = ({
 			id={id}
 			className="scroll-mt-20 border-t border-[var(--border)] py-9">
 			<div className="flex items-center gap-3">
-				<PixelIcon name={icon} className="w-[28px] h-[28px] shrink-0" />
-				<h2 className="font-display text-[1.45rem] font-semibold tracking-tight text-[var(--text)]">
+				<h2 className="section-title font-display text-[1.45rem] font-semibold tracking-tight text-[var(--text)]">
 					{title}
 				</h2>
 			</div>
@@ -119,7 +118,7 @@ export const ToolboxSection: React.FC<ToolboxSectionProps> = ({
 							}}
 							className={`rounded-full px-3.5 py-1.5 text-[14px] border cursor-pointer transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] ${
 								selected
-									? "bg-[var(--accent)] text-[var(--accent-fg)] border-[var(--accent)]"
+									? "bg-[var(--pop)] text-[var(--pop-fg)] border-[var(--pop)]"
 									: "bg-transparent text-[var(--text)] border-[var(--border)] hover:border-[var(--accent)] hover:text-[var(--accent)]"
 							}`}>
 							{g.label}
@@ -132,7 +131,7 @@ export const ToolboxSection: React.FC<ToolboxSectionProps> = ({
 				id={`${id}-panel`}
 				role="tabpanel"
 				aria-labelledby={`${id}-tab-${activeGroup}`}
-				className="rounded-[16px] border border-[var(--border)] bg-[var(--bg-alt)] p-4">
+				className="rounded-[var(--radius-card)] border border-[var(--border)] bg-[var(--bg-alt)] p-4">
 				<div className="flex flex-wrap gap-2">
 					{group.items.map((tool) => {
 						const ev = evidence.get(tool) ?? [];
@@ -146,8 +145,8 @@ export const ToolboxSection: React.FC<ToolboxSectionProps> = ({
 								onClick={() => setActiveTool(selected ? null : tool)}
 								className={`inline-flex items-center gap-1.5 rounded-[10px] px-3 py-1.5 text-[14px] border cursor-pointer transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] ${
 									selected
-										? "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]"
-										: "border-[var(--border)] bg-[var(--bg)] text-[var(--text)] hover:border-[var(--accent)]"
+										? "border-[var(--pop)] bg-[var(--pop-soft)] text-[var(--text)] font-medium"
+										: "border-[var(--border)] bg-[var(--bg)] text-[var(--text)] hover:border-[var(--pop)]"
 								}`}>
 								{tool}
 								<span className="text-[11.5px] text-[var(--text-muted)] tabular-nums">

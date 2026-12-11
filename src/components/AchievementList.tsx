@@ -4,7 +4,6 @@ import {
 	formatDateRange,
 	InternalActionLink,
 } from "../content";
-import { PixelIcon } from "./PixelIcons";
 
 interface AchievementListProps {
 	shelf: AchievementsShelf;
@@ -38,8 +37,7 @@ export const AchievementList: React.FC<AchievementListProps> = ({
 				className={`flex items-center gap-3 ${
 					shelf.description ? "" : "mb-5"
 				}`}>
-				<PixelIcon name={shelf.icon} className="w-[28px] h-[28px] shrink-0" />
-				<h2 className="font-display text-[1.45rem] font-semibold tracking-tight text-[var(--text)]">
+				<h2 className="section-title font-display text-[1.45rem] font-semibold tracking-tight text-[var(--text)]">
 					{shelf.title}
 				</h2>
 			</div>
@@ -117,7 +115,7 @@ export const AchievementList: React.FC<AchievementListProps> = ({
 
 						<span className="flex items-center gap-2.5 sm:gap-3 shrink-0 pt-0.5">
 							{item.accentBadge && (
-								<span className="font-mono text-[12px] text-[var(--accent)] bg-[var(--accent-soft)] px-2 py-0.5 rounded-[6px] whitespace-nowrap">
+								<span className="font-mono text-[12px] text-[var(--highlight-text)] bg-[var(--highlight-soft)] px-2 py-0.5 rounded-[6px] whitespace-nowrap">
 									{item.accentBadge}
 								</span>
 							)}

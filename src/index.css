@@ -3,20 +3,54 @@
 
 @theme {
   --breakpoint-desk: 1020px;
-  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   --font-display: "Outfit", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
 }
 
 :root {
-  --bg: #F8F4E6;
-  --bg-alt: #F1EAD5;
-  --border: #E5DCBD;
-  --text: #28282E;
-  --text-muted: #5A5A61;
-  --accent: #2A67A5;
+  /* Palette: misty blue-grey with sage and a warm clay highlight */
+  --surface: #F5F7F6;
+  --primary: #7799AD;
+  --secondary: #A2B5AA;
+  --tint: #C1D5CE;
+  --highlight: #DDA18C;
+
+  --bg: #E9EEF0;
+  --bg-alt: #DCE5E4;
+  --border: #CDD8DA;
+  --text: #263640;
+  --text-muted: #657780;
+  /* Primary deepened so links and accent text stay readable on the light background */
+  --accent: #456A80;
   --accent-fg: #FFFFFF;
-  --accent-soft: rgba(42, 103, 165, 0.12);
+  --accent-soft: rgba(119, 153, 173, 0.18);
+
+  /* Accent hierarchy: steel blue for interactions (accent), sage for secondary
+     highlights such as tags, coral for occasional emphasis such as awards */
+  --secondary-text: #4D6457;
+  --secondary-soft: rgba(162, 181, 170, 0.28);
+  --highlight-text: #9A553D;
+  --highlight-soft: rgba(221, 161, 140, 0.24);
+
+  /* Pop: a warm taupe used sparingly (main button, active nav, live markers).
+     Previous try: marigold #F2B33D.
+     Always a fill behind dark text, never text on a light background.
+     To try without it, set --pop: var(--accent) and --pop-fg: var(--accent-fg). */
+  --pop: #B39C88;
+  --pop-fg: #263640;
+  --pop-soft: color-mix(in srgb, var(--pop) 28%, transparent);
+
+  /* Section treatments */
+  --section-light: #E9EEF0;
+  --section-soft: #DCE5E4;
+  --section-dark: #263640;
+  --section-dark-alt: #314650;
+  --project-border: rgba(193, 213, 206, 0.22);
+
+  --radius-card: 20px;
+  --radius-panel: 28px;
+  --shadow-card: 0 16px 40px rgba(38, 54, 64, 0.10);
 }
 
 :root[data-accent="teal"] {
@@ -32,8 +66,8 @@
   --accent-soft: rgba(78, 122, 58, 0.12);
 }
 :root[data-accent="blue"] {
-  --accent: #2A67A5;
-  --accent-soft: rgba(42, 103, 165, 0.12);
+  --accent: #456A80;
+  --accent-soft: rgba(119, 153, 173, 0.18);
 }
 :root[data-accent="goldfish"] {
   --accent: #B26A34;
@@ -41,14 +75,32 @@
 }
 
 .dark {
-  --bg: #202025;
-  --bg-alt: #16161A;
-  --border: #323239;
-  --text: #D4D4D8;
-  --text-muted: #A1A1A8;
-  --accent: #6DB3F5;
-  --accent-fg: #16161A;
-  --accent-soft: rgba(109, 179, 245, 0.14);
+  --surface: #314650;
+  --primary: #91B1C2;
+  --secondary: #A2B5AA;
+  --tint: #C1D5CE;
+  --highlight: #E5A58F;
+
+  --bg: #263640;
+  --bg-alt: #354B57;
+  --border: #50636C;
+  --text: #F1F4F3;
+  --text-muted: #B5C4C8;
+  --accent: #91B1C2;
+  --accent-fg: #263640;
+  --accent-soft: rgba(145, 177, 194, 0.16);
+
+  --secondary-text: #B8CCC0;
+  --secondary-soft: rgba(162, 181, 170, 0.18);
+  --highlight-text: #E5A58F;
+  --highlight-soft: rgba(229, 165, 143, 0.16);
+
+  --section-light: #263640;
+  --section-soft: #2D404B;
+  --section-dark: #1C2830;
+  --section-dark-alt: #263640;
+
+  --shadow-card: 0 16px 40px rgba(0, 0, 0, 0.28);
 }
 
 .dark[data-accent="teal"] {
@@ -64,8 +116,8 @@
   --accent-soft: rgba(166, 212, 140, 0.14);
 }
 .dark[data-accent="blue"] {
-  --accent: #6DB3F5;
-  --accent-soft: rgba(109, 179, 245, 0.14);
+  --accent: #91B1C2;
+  --accent-soft: rgba(145, 177, 194, 0.16);
 }
 .dark[data-accent="goldfish"] {
   --accent: #FEDE91;
@@ -117,224 +169,6 @@ body {
   }
 }
 
-/* Aquarium strip fish & bubble animations (transform & opacity only) */
-.fish-tank-container {
-  container-type: inline-size;
-}
-
-@keyframes swim-move-1 {
-  0% {
-    transform: translateX(14px);
-  }
-  49% {
-    transform: translateX(calc(100cqw - 40px));
-  }
-  50% {
-    transform: translateX(calc(100cqw - 40px));
-  }
-  99% {
-    transform: translateX(14px);
-  }
-  100% {
-    transform: translateX(14px);
-  }
-}
-
-@keyframes swim-flip-1 {
-  0%, 49% {
-    transform: scaleX(1);
-  }
-  50%, 99% {
-    transform: scaleX(-1);
-  }
-  100% {
-    transform: scaleX(1);
-  }
-}
-
-@keyframes swim-move-2 {
-  0% {
-    transform: translateX(calc(100cqw - 54px));
-  }
-  49% {
-    transform: translateX(28px);
-  }
-  50% {
-    transform: translateX(28px);
-  }
-  99% {
-    transform: translateX(calc(100cqw - 54px));
-  }
-  100% {
-    transform: translateX(calc(100cqw - 54px));
-  }
-}
-
-@keyframes swim-flip-2 {
-  0%, 49% {
-    transform: scaleX(-1);
-  }
-  50%, 99% {
-    transform: scaleX(1);
-  }
-  100% {
-    transform: scaleX(-1);
-  }
-}
-
-@keyframes swim-move-3 {
-  0% {
-    transform: translateX(35cqw);
-  }
-  34% {
-    transform: translateX(calc(100cqw - 44px));
-  }
-  36% {
-    transform: translateX(calc(100cqw - 44px));
-  }
-  84% {
-    transform: translateX(20px);
-  }
-  86% {
-    transform: translateX(20px);
-  }
-  100% {
-    transform: translateX(35cqw);
-  }
-}
-
-@keyframes swim-flip-3 {
-  0%, 34.9% {
-    transform: scaleX(1);
-  }
-  35%, 84.9% {
-    transform: scaleX(-1);
-  }
-  85%, 100% {
-    transform: scaleX(1);
-  }
-}
-
-@keyframes bubble-rise {
-  0% {
-    transform: translateY(0px);
-    opacity: 0;
-  }
-  20% {
-    opacity: 0.7;
-  }
-  80% {
-    opacity: 0.55;
-  }
-  100% {
-    transform: translateY(-64px);
-    opacity: 0;
-  }
-}
-
-.tank-fish-1 {
-  top: 15px;
-  left: 0;
-  animation: swim-move-1 26s ease-in-out infinite;
-}
-
-.fish-sprite-1 {
-  animation: swim-flip-1 26s steps(1, end) infinite;
-}
-
-.tank-fish-2 {
-  top: 39px;
-  left: 0;
-  animation: swim-move-2 32s ease-in-out infinite;
-}
-
-.fish-sprite-2 {
-  animation: swim-flip-2 32s steps(1, end) infinite;
-}
-
-.tank-fish-3 {
-  top: 57px;
-  left: 0;
-  animation: swim-move-3 29s ease-in-out infinite;
-}
-
-.fish-sprite-3 {
-  animation: swim-flip-3 29s steps(1, end) infinite;
-}
-
-.tank-bubble-1 {
-  bottom: 10px;
-  left: 18%;
-  animation: bubble-rise 5.5s linear infinite;
-}
-
-.tank-bubble-2 {
-  bottom: 8px;
-  left: 42%;
-  animation: bubble-rise 6.8s linear 1.8s infinite;
-}
-
-.tank-bubble-3 {
-  bottom: 12px;
-  left: 67%;
-  animation: bubble-rise 6.1s linear 3.2s infinite;
-}
-
-.tank-bubble-4 {
-  bottom: 9px;
-  left: 84%;
-  animation: bubble-rise 7.2s linear 0.9s infinite;
-}
-
-.tank-paused .tank-fish-1,
-.tank-paused .tank-fish-2,
-.tank-paused .tank-fish-3,
-.tank-paused .fish-sprite-1,
-.tank-paused .fish-sprite-2,
-.tank-paused .fish-sprite-3,
-.tank-paused .tank-bubble-1,
-.tank-paused .tank-bubble-2,
-.tank-paused .tank-bubble-3,
-.tank-paused .tank-bubble-4 {
-  animation-play-state: paused;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .tank-fish-1 {
-    animation: none;
-    transform: translateX(14cqw);
-  }
-  .fish-sprite-1 {
-    animation: none;
-    transform: scaleX(1);
-  }
-  .tank-fish-2 {
-    animation: none;
-    transform: translateX(48cqw);
-  }
-  .fish-sprite-2 {
-    animation: none;
-    transform: scaleX(-1);
-  }
-  .tank-fish-3 {
-    animation: none;
-    transform: translateX(76cqw);
-  }
-  .fish-sprite-3 {
-    animation: none;
-    transform: scaleX(1);
-  }
-  .tank-bubble-1,
-  .tank-bubble-2,
-  .tank-bubble-3,
-  .tank-bubble-4 {
-    animation: none;
-    opacity: 0.55;
-    transform: translateY(-28px);
-  }
-}
-
-
 /* Project pop-up card: the clicked card turns away, then the big card turns in */
 @keyframes project-overlay-in {
   from { opacity: 0; }
@@ -351,20 +185,105 @@ body {
   animation: project-dialog-in 300ms cubic-bezier(0.2, 0.8, 0.3, 1);
   transform-origin: center;
 }
+@keyframes contact-dialog-in {
+  from { opacity: 0; transform: translateY(12px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.contact-dialog {
+  animation: contact-dialog-in 220ms cubic-bezier(0.2, 0.8, 0.3, 1);
+}
 @media (prefers-reduced-motion: reduce) {
   .project-overlay,
-  .project-dialog {
+  .project-dialog,
+  .contact-dialog {
     animation: none;
   }
 }
 
-/* "My path" fish: swims down the timeline at the tip of the filled line */
-@keyframes path-fish-bob {
-  0%, 100% { transform: translate(-50%, -50%) rotate(90deg) translateY(0); }
-  50% { transform: translate(-50%, -50%) rotate(90deg) translateY(-3px); }
+/* Background timeline: a glowing marker rides the tip of the filled line */
+@keyframes path-marker-pulse {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--pop) 55%, transparent); }
+  100% { box-shadow: 0 0 0 10px color-mix(in srgb, var(--pop) 0%, transparent); }
 }
-.path-fish {
-  transform: translate(-50%, -50%) rotate(90deg);
-  animation: path-fish-bob 1.6s ease-in-out infinite;
+.path-marker {
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: var(--pop);
+  border: 3px solid var(--bg);
+  outline: 2px solid var(--pop);
+  transform: translate(-50%, -50%);
+  animation: path-marker-pulse 1.8s ease-out infinite;
   transition: top 120ms linear;
+}
+
+/* Section bands: full-width backgrounds. Each band re-points the shared colour
+   variables, so every component inside picks up the band's look. */
+.band {
+  background-color: var(--bg);
+  color: var(--text);
+}
+.band-inner {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+@media (min-width: 640px) {
+  .band-inner { padding: 0 2rem; }
+}
+.band-soft,
+.band-dark {
+  padding: 1.5rem 0;
+}
+.band-soft > .band-inner > section:first-child,
+.band-dark > .band-inner > section:first-child,
+.band-soft + .band > .band-inner > section:first-child,
+.band-dark + .band > .band-inner > section:first-child {
+  border-top: 0;
+}
+
+.band-soft {
+  --bg: var(--section-soft);
+  --bg-alt: var(--surface);
+}
+.dark .band-soft {
+  --bg-alt: var(--section-dark-alt);
+}
+
+/* .tone-dark gives the same dark colours without band spacing (used by the top bar) */
+.band-dark,
+.tone-dark {
+  --bg: var(--section-dark);
+  --bg-alt: var(--section-dark-alt);
+  --border: var(--project-border);
+  --text: #F1F4F3;
+  --text-muted: #B5C4C8;
+  --accent: #91B1C2;
+  --accent-fg: #263640;
+  --accent-soft: rgba(145, 177, 194, 0.16);
+  --secondary-text: #B8CCC0;
+  --secondary-soft: rgba(162, 181, 170, 0.18);
+  --highlight-text: #E5A58F;
+  --highlight-soft: rgba(229, 165, 143, 0.16);
+}
+
+/* Taupe highlighter stroke behind the name in the intro */
+.name-highlight {
+  background-image: linear-gradient(transparent 62%, var(--pop-soft) 62%, var(--pop-soft) 92%, transparent 92%);
+  padding: 0 0.08em;
+  margin: 0 -0.08em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+/* Taupe scrollbar */
+html {
+  scrollbar-color: var(--pop) transparent;
+}
+
+/* Taupe touch: selected text */
+::selection {
+  background: color-mix(in srgb, var(--pop) 55%, transparent);
+  color: var(--text);
 }

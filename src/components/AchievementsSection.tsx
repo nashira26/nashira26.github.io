@@ -4,7 +4,6 @@ import {
 	formatDateRange,
 	InternalActionLink,
 } from "../content";
-import { PixelIcon } from "./PixelIcons";
 
 interface AchievementsSectionProps {
 	shelf: AchievementsShelf;
@@ -40,8 +39,7 @@ export const AchievementsSection: React.FC<AchievementsSectionProps> = ({
 			id={shelf.id}
 			className="scroll-mt-20 border-t border-[var(--border)] py-9">
 			<div className="flex items-center gap-3">
-				<PixelIcon name={shelf.icon} className="w-[28px] h-[28px] shrink-0" />
-				<h2 className="font-display text-[1.45rem] font-semibold tracking-tight text-[var(--text)]">
+				<h2 className="section-title font-display text-[1.45rem] font-semibold tracking-tight text-[var(--text)]">
 					{shelf.title}
 				</h2>
 			</div>
@@ -54,8 +52,8 @@ export const AchievementsSection: React.FC<AchievementsSectionProps> = ({
 				{featured.map((item) => (
 					<div
 						key={item.id}
-						className="flex items-center gap-4 rounded-[16px] border border-[var(--border)] bg-[var(--bg-alt)] p-4">
-						<span className="w-14 h-14 shrink-0 rounded-[14px] bg-[var(--accent-soft)] flex items-center justify-center text-[28px]" aria-hidden="true">
+						className="flex items-center gap-4 rounded-[var(--radius-card)] border border-[var(--border)] border-l-[4px] border-l-[var(--pop)] bg-[var(--bg-alt)] p-4">
+						<span className="w-14 h-14 shrink-0 rounded-[14px] bg-[var(--highlight-soft)] flex items-center justify-center text-[28px]" aria-hidden="true">
 							{item.accentBadge}
 						</span>
 						<div className="min-w-0 flex-1">
@@ -105,7 +103,7 @@ export const AchievementsSection: React.FC<AchievementsSectionProps> = ({
 					<p className="text-[14px] font-medium text-[var(--accent)] mb-2">
 						Certifications and courses
 					</p>
-					<ul className="rounded-[16px] border border-[var(--border)] divide-y divide-[var(--border)] overflow-hidden">
+					<ul className="rounded-[var(--radius-card)] border border-[var(--border)] divide-y divide-[var(--border)] overflow-hidden">
 						{visibleCerts.map((item) => (
 							<li
 								key={item.id}

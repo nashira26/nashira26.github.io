@@ -1,6 +1,5 @@
 import React from "react";
 import { PixelIconId } from "../content";
-import { PixelIcon } from "./PixelIcons";
 
 interface AboutSectionProps {
 	id: string;
@@ -22,8 +21,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
 		id={id}
 		className="scroll-mt-20 border-t border-[var(--border)] py-9">
 		<div className="flex items-center gap-3 mb-5">
-			<PixelIcon name={icon} className="w-[28px] h-[28px] shrink-0" />
-			<h2 className="font-display text-[1.45rem] font-semibold tracking-tight text-[var(--text)]">
+			<h2 className="section-title font-display text-[1.45rem] font-semibold tracking-tight text-[var(--text)]">
 				{title}
 			</h2>
 		</div>

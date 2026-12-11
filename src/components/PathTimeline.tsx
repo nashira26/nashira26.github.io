@@ -7,7 +7,6 @@ import {
 	ShelfCardItem,
 	SITE_CONTENT,
 } from "../content";
-import { PixelIcon } from "./PixelIcons";
 
 type Side = "work" | "study";
 type Entry = ShelfCardItem & { side: Side };
@@ -64,7 +63,7 @@ export const PathTimeline: React.FC<PathTimelineProps> = ({
 		return all.sort((a, b) => (b.start ?? "").localeCompare(a.start ?? ""));
 	}, [experience.items, education.items]);
 
-	// The line fills as you scroll through the section; the fish swims at its tip.
+	// The line fills as you scroll through the section; a glowing marker rides its tip.
 	useEffect(() => {
 		if (reducedMotion()) {
 			setProgress(1);
@@ -126,8 +125,7 @@ export const PathTimeline: React.FC<PathTimelineProps> = ({
 			id={id}
 			className="scroll-mt-20 border-t border-[var(--border)] py-9">
 			<div className="flex items-center gap-3">
-				<PixelIcon name={icon} className="w-[28px] h-[28px] shrink-0" />
-				<h2 className="font-display text-[1.45rem] font-semibold tracking-tight text-[var(--text)]">
+				<h2 className="section-title font-display text-[1.45rem] font-semibold tracking-tight text-[var(--text)]">
 					{title}
 				</h2>
 			</div>
@@ -137,32 +135,35 @@ export const PathTimeline: React.FC<PathTimelineProps> = ({
 
 			{/* Column headings (wider screens) */}
 			<div className="hidden sm:grid grid-cols-[1fr_44px_1fr] mb-3">
-				<p className="text-right text-[14px] font-medium text-[var(--accent)]">
-					{experience.title}
+				<p className="text-right">
+					<span className="inline-block rounded-full bg-[var(--pop-soft)] px-3 py-0.5 font-mono text-[12.5px] font-medium uppercase tracking-[0.08em] text-[var(--text)]">
+						{experience.title}
+					</span>
 				</p>
 				<span />
-				<p className="text-[14px] font-medium text-[var(--accent)]">
-					{education.title}
+				<p>
+					<span className="inline-block rounded-full bg-[var(--pop-soft)] px-3 py-0.5 font-mono text-[12.5px] font-medium uppercase tracking-[0.08em] text-[var(--text)]">
+						{education.title}
+					</span>
 				</p>
 			</div>
 
 			<div ref={lineRef} className="relative">
-				{/* The line, its filled part, and the fish at the tip */}
+				{/* The line, its filled part, and the marker at the tip */}
 				<div
 					aria-hidden="true"
 					className="absolute top-0 bottom-0 left-[15px] sm:left-1/2 w-[2px] -translate-x-1/2 bg-[var(--border)]"
 				/>
 				<div
 					aria-hidden="true"
-					className="absolute top-0 left-[15px] sm:left-1/2 w-[2px] -translate-x-1/2 bg-[var(--accent)]"
+					className="absolute top-0 left-[15px] sm:left-1/2 w-[2px] -translate-x-1/2 bg-[var(--pop)]"
 					style={{ height: `${progress * 100}%` }}
 				/>
 				<div
 					aria-hidden="true"
-					className="path-fish absolute left-[15px] sm:left-1/2 z-10 motion-reduce:hidden"
-					style={{ top: `${progress * 100}%` }}>
-					<PixelIcon name="fish" className="w-6 h-6" />
-				</div>
+					className="path-marker absolute left-[15px] sm:left-1/2 z-10 motion-reduce:hidden"
+					style={{ top: `${progress * 100}%` }}
+				/>
 
 				<ol className="relative space-y-5 list-none p-0 m-0">
 					{entries.map((entry) => {
@@ -180,7 +181,7 @@ export const PathTimeline: React.FC<PathTimelineProps> = ({
 								<div className="col-start-1 row-start-1 sm:col-start-2 flex justify-center pt-[18px]">
 									<span
 										className={`w-3.5 h-3.5 rounded-full border-[3px] border-[var(--bg)] transition-colors duration-300 ${
-											visible ? "bg-[var(--accent)]" : "bg-[var(--border)]"
+											visible ? "bg-[var(--pop)]" : "bg-[var(--border)]"
 										}`}
 									/>
 								</div>
@@ -197,8 +198,8 @@ export const PathTimeline: React.FC<PathTimelineProps> = ({
 									<div
 										className={`rounded-[16px] border bg-[var(--bg-alt)] transition-colors duration-150 ${
 											isOpen
-												? "border-[var(--accent)]"
-												: "border-[var(--border)] hover:border-[var(--accent)]"
+												? "border-[var(--pop)]"
+												: "border-[var(--border)] hover:border-[var(--pop)]"
 										}`}>
 										<button
 											type="button"
@@ -237,7 +238,7 @@ export const PathTimeline: React.FC<PathTimelineProps> = ({
 														</span>
 													)}
 													{entry.accentBadge && (
-														<span className="inline-block mt-2 text-[12px] text-[var(--accent)] bg-[var(--accent-soft)] px-2.5 py-0.5 rounded-full">
+														<span className="inline-block mt-2 text-[12px] text-[var(--highlight-text)] bg-[var(--highlight-soft)] px-2.5 py-0.5 rounded-full">
 															{entry.accentBadge}
 														</span>
 													)}
@@ -277,7 +278,7 @@ export const PathTimeline: React.FC<PathTimelineProps> = ({
 																{entry.labeledTags.items.map((t) => (
 																	<span
 																		key={t}
-																		className="rounded-full bg-[var(--accent-soft)] text-[var(--accent)] px-2.5 py-0.5 text-[12px]">
+																		className="rounded-full bg-[var(--secondary-soft)] text-[var(--secondary-text)] px-2.5 py-0.5 font-mono text-[11.5px]">
 																		{t}
 																	</span>
 																))}
@@ -289,7 +290,7 @@ export const PathTimeline: React.FC<PathTimelineProps> = ({
 															{entry.tags.map((t) => (
 																<span
 																	key={t}
-																	className="rounded-full bg-[var(--accent-soft)] text-[var(--accent)] px-2.5 py-0.5 text-[12px]">
+																	className="rounded-full bg-[var(--secondary-soft)] text-[var(--secondary-text)] px-2.5 py-0.5 font-mono text-[11.5px]">
 																	{t}
 																</span>
 															))}

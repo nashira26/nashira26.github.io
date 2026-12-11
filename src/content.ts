@@ -279,7 +279,7 @@ export const SITE_CONTENT = {
 		{
 			id: "blue",
 			label: "Deep blue",
-			swatchClass: "bg-[#2A67A5] dark:bg-[#6DB3F5]",
+			swatchClass: "bg-[#456A80] dark:bg-[#91B1C2]",
 		},
 		{
 			id: "goldfish",
@@ -333,23 +333,43 @@ export const SITE_CONTENT = {
 		tank: "Betta & neon tetras",
 	},
 
+	// hero: {
+	// 	greeting: "hi, I'm",
+	// 	name: "Nashira",
+	// 	location: "Based in Toronto, Canada",
+	// 	intro:
+	// 		"I am a Software Engineer with 2+ years of experience. MEng in AI graduate from Toronto Metropolitan University. ",
+	// 	availability: "currently looking for AI/ML & software engineering roles",
+	// 	primaryCta: {
+	// 		label: "Contact me",
+	// 	},
+	// 	secondaryCta: {
+	// 		label: "Resume",
+	// 		href: "/Nashira_Resume.pdf",
+	// 	},
+	// },
+
 	hero: {
 		greeting: "hi, I'm",
 		name: "Nashira",
-		location: "Based in Toronto, Canada",
+		location: "Toronto, Canada",
+
+		tagline: "Building intelligent systems, one thoughtful solution at a time.",
+
 		intro:
-			"I am a Software Engineer with 2+ years of experience. MEng in AI graduate from Toronto Metropolitan University. This is my little corner of the internet, where I keep what I've built and studied.",
-		availability: "currently looking for AI/ML & software engineering roles",
+			"Software Engineer with 2+ years of experience building production applications. MEng in Artificial Intelligence graduate from Toronto Metropolitan University, exploring applied AI, LLMs, and trustworthy systems.",
+
+		availability: "Open to AI/ML & Software Engineering opportunities",
+
 		primaryCta: {
-			label: "See my work",
-			href: "#projects",
+			label: "Let's connect",
 		},
+
 		secondaryCta: {
-			label: "Resume",
+			label: "View resume",
 			href: "/Nashira_Resume.pdf",
 		},
 	},
-
 	shelves: {
 		projects: {
 			id: "projects",
@@ -1034,7 +1054,7 @@ export const SITE_CONTENT = {
 			id: "off-the-clock",
 			title: "Off the clock",
 			icon: "shelf-offclock",
-			description: "Trails, books, movies, and my planted aquarium.",
+			// description: "Trails, books, movies, and my planted aquarium.",
 			columns: 2,
 			items: [
 				{

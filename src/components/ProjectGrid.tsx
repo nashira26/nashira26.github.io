@@ -45,7 +45,7 @@ const Thumb: React.FC<{ item: ShelfCardItem; tall?: boolean }> = ({
 	);
 
 const Tag: React.FC<{ children: React.ReactNode }> = ({ children }) => (
-	<span className="rounded-full bg-[var(--accent-soft)] text-[var(--accent)] px-2.5 py-0.5 text-[12px] whitespace-nowrap">
+	<span className="rounded-full bg-[var(--secondary-soft)] text-[var(--secondary-text)] px-2.5 py-0.5 font-mono text-[11.5px] whitespace-nowrap">
 		{children}
 	</span>
 );
@@ -129,8 +129,7 @@ export const ProjectGrid: React.FC<ProjectGridProps> = ({
 			id={shelf.id}
 			className="scroll-mt-20 border-t border-[var(--border)] py-9">
 			<div className="flex items-center gap-3">
-				<PixelIcon name={shelf.icon} className="w-[28px] h-[28px] shrink-0" />
-				<h2 className="font-display text-[1.45rem] font-semibold tracking-tight text-[var(--text)]">
+				<h2 className="section-title font-display text-[1.45rem] font-semibold tracking-tight text-[var(--text)]">
 					{shelf.title}
 				</h2>
 			</div>
@@ -151,7 +150,7 @@ export const ProjectGrid: React.FC<ProjectGridProps> = ({
 								aria-haspopup="dialog"
 								onClick={(e) => handleCardClick(item.id, e)}
 								style={{ transitionDuration: `${FLIP_MS}ms` }}
-								className={`group w-full h-full text-left flex flex-col gap-2.5 rounded-[16px] border border-[var(--border)] bg-[var(--bg-alt)] p-3 cursor-pointer transition-[transform,border-color] ease-in motion-reduce:transition-none hover:border-[var(--accent)] hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] scroll-mt-24 ${
+								className={`group w-full h-full text-left flex flex-col gap-2.5 rounded-[var(--radius-card)] border border-[var(--border)] bg-[var(--bg-alt)] p-3 shadow-[var(--shadow-card)] cursor-pointer transition-[transform,border-color] ease-in motion-reduce:transition-none hover:border-[var(--pop)] hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] scroll-mt-24 ${
 									flippingId === item.id ? "[transform:rotateY(90deg)]" : ""
 								}`}>
 								<Thumb item={item} />
@@ -206,7 +205,7 @@ export const ProjectGrid: React.FC<ProjectGridProps> = ({
 						role="dialog"
 						aria-modal="true"
 						aria-labelledby="project-dialog-title"
-						className="project-dialog relative w-full max-w-[720px] max-h-[90vh] overflow-y-auto rounded-[20px] border border-[var(--border)] bg-[var(--bg)] p-5 sm:p-7 [perspective:1000px]">
+						className="project-dialog relative w-full max-w-[720px] max-h-[90vh] overflow-y-auto rounded-[var(--radius-panel)] border border-[var(--border)] bg-[var(--bg)] p-5 sm:p-7 [perspective:1000px]">
 						<button
 							ref={closeBtnRef}
 							type="button"
@@ -225,7 +224,7 @@ export const ProjectGrid: React.FC<ProjectGridProps> = ({
 								</span>
 							)}
 							{openItem.accentBadge && (
-								<span className="text-[12.5px] text-[var(--accent)] bg-[var(--accent-soft)] px-2.5 py-0.5 rounded-full">
+								<span className="text-[12.5px] text-[var(--highlight-text)] bg-[var(--highlight-soft)] px-2.5 py-0.5 rounded-full">
 									{openItem.accentBadge}
 								</span>
 							)}
@@ -252,7 +251,7 @@ export const ProjectGrid: React.FC<ProjectGridProps> = ({
 						)}
 
 						{openItem.keyResult && (
-							<p className="mt-4 rounded-[12px] bg-[var(--accent-soft)] text-[var(--accent)] px-3.5 py-2.5 text-[14px] font-medium leading-[1.5]">
+							<p className="mt-4 rounded-[12px] border-l-[3px] border-[var(--pop)] bg-[var(--pop-soft)] text-[var(--text)] px-3.5 py-2.5 text-[14px] font-medium leading-[1.5]">
 								{openItem.keyResult}
 							</p>
 						)}

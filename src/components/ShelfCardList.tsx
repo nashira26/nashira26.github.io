@@ -80,8 +80,7 @@ export const ShelfCardList: React.FC<ShelfCardListProps> = ({
 				className={`flex items-center gap-3 ${
 					shelf.description || updatedLabel ? "" : "mb-5"
 				}`}>
-				<PixelIcon name={shelf.icon} className="w-[28px] h-[28px] shrink-0" />
-				<h2 className="font-display text-[1.45rem] font-semibold tracking-tight text-[var(--text)]">
+				<h2 className="section-title font-display text-[1.45rem] font-semibold tracking-tight text-[var(--text)]">
 					{shelf.title}
 				</h2>
 			</div>
@@ -190,13 +189,18 @@ export const ShelfCardList: React.FC<ShelfCardListProps> = ({
 								</span>
 
 								{item.accentBadge && (
-									<span className="font-mono text-[12px] text-[var(--accent)] bg-[var(--accent-soft)] px-2 py-0.5 rounded-[6px] shrink-0 whitespace-nowrap">
+									<span className="font-mono text-[12px] text-[var(--highlight-text)] bg-[var(--highlight-soft)] px-2 py-0.5 rounded-[6px] shrink-0 whitespace-nowrap">
 										{item.accentBadge}
 									</span>
 								)}
 
 								{computedRightLabel && (
-									<span className="font-mono text-[12.5px] text-[var(--text-muted)] tabular-nums shrink-0 whitespace-nowrap">
+									<span
+										className={`font-mono text-[12.5px] tabular-nums shrink-0 whitespace-nowrap ${
+											item.start && item.end
+												? "text-[var(--text-muted)]"
+												: "rounded-full bg-[var(--pop-soft)] text-[var(--text)] px-2.5 py-0.5"
+										}`}>
 										{computedRightLabel}
 									</span>
 								)}

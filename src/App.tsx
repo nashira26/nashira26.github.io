@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import {
 	AccentId,
 	ExpandableShelf,
@@ -9,11 +9,11 @@ import { TopBar } from "./components/TopBar";
 // import { AboutSection } from "./components/AboutSection";
 import { PixelIcon } from "./components/PixelIcons";
 import { ShelfCardList } from "./components/ShelfCardList";
-import { FishTankStrip } from "./components/FishTankStrip";
 import { AchievementsSection } from "./components/AchievementsSection";
 import { ToolboxSection } from "./components/ToolboxSection";
 import { ProjectGrid } from "./components/ProjectGrid";
 import { PathTimeline } from "./components/PathTimeline";
+import { ContactDialog } from "./components/ContactDialog";
 
 const THEME_STORAGE_KEY = "nashira-theme";
 // The site uses one fixed accent colour (the picker is hidden).
@@ -56,6 +56,8 @@ export default function App() {
 		SITE_CONTENT.nav[0].id
 	);
 	const [openProjectId, setOpenProjectId] = useState<string | null>(null);
+	const [contactOpen, setContactOpen] = useState(false);
+	const closeContact = useCallback(() => setContactOpen(false), []);
 
 	// Styled browser console greeting on initial page load
 	useEffect(() => {
@@ -203,15 +205,17 @@ export default function App() {
 			/>
 
 			<div className="flex-1 min-w-0">
-				<main className="w-full max-w-[1120px] mx-auto px-5 sm:px-8 pt-10 pb-8 desk:pt-14 desk:pb-12">
-					{/* Top hero introduction */}
-					<header className="pb-10">
+				<main className="w-full pb-8 desk:pb-12">
+					{/* 01 Hero: light and editorial */}
+					<div className="band">
+					<div className="band-inner">
+					<header className="pt-12 pb-14 desk:pt-20 desk:pb-20">
 						<p className="font-mono text-[14px] text-[var(--text-muted)]">
 							{hero.greeting}
 						</p>
 
-						<h1 className="mt-1 font-display text-[2.35rem] sm:text-[2.75rem] font-bold tracking-tight text-[var(--text)] leading-[1.15]">
-							{hero.name}
+						<h1 className="mt-2 font-display text-[2.75rem] sm:text-[3.75rem] desk:text-[4.5rem] font-bold tracking-[-0.03em] text-[var(--text)] leading-[1.02]">
+							<span className="name-highlight">{hero.name}</span>
 						</h1>
 
 						<p className="mt-2 flex items-center gap-1.5 font-mono text-[13.5px] text-[var(--text-muted)]">
@@ -219,36 +223,42 @@ export default function App() {
 							<span>{hero.location}</span>
 						</p>
 
-						<p className="mt-4 text-[1.05rem] leading-[1.55] max-w-[600px] text-[var(--text)]">
+						<p className="mt-6 text-[1.1rem] sm:text-[1.2rem] leading-[1.6] max-w-[620px] text-[var(--text)]">
 							{hero.intro}
 						</p>
 
 						<p className="mt-3.5 inline-flex items-center gap-2 text-[14px] text-[var(--text-muted)]">
 							<span
 								aria-hidden="true"
-								className="w-2 h-2 rounded-full bg-[var(--accent)] availability-dot shrink-0"
+								className="w-2 h-2 rounded-full bg-[var(--pop)] availability-dot shrink-0"
 							/>
 							<span>{hero.availability}</span>
 						</p>
 
 						<div className="mt-5 flex flex-wrap items-center gap-3">
-							<a
-								href={hero.primaryCta.href}
-								onClick={() => setActiveSection("projects")}
-								className="inline-flex items-center justify-center rounded-[8px] bg-[var(--accent)] text-[var(--accent-fg)] font-medium text-[15px] px-4 py-2 transition-opacity duration-150 hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] whitespace-nowrap">
+							<button
+								type="button"
+								aria-haspopup="dialog"
+								onClick={() => setContactOpen(true)}
+								className="inline-flex items-center justify-center rounded-[8px] cursor-pointer bg-[var(--pop)] text-[var(--pop-fg)] font-medium text-[15px] px-4 py-2 transition-opacity duration-150 hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] whitespace-nowrap">
 								{hero.primaryCta.label}
-							</a>
+							</button>
 
 							<a
 								href={hero.secondaryCta.href}
 								target="_blank"
 								rel="noopener noreferrer"
-								className="inline-flex items-center justify-center rounded-[8px] border border-[var(--border)] bg-transparent text-[var(--text)] font-medium text-[15px] px-4 py-2 transition-colors duration-150 hover:bg-[var(--bg-alt)] hover:border-[var(--accent)] hover:text-[var(--accent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] whitespace-nowrap">
+								className="inline-flex items-center justify-center rounded-[8px] border border-[var(--border)] bg-transparent text-[var(--text)] font-medium text-[15px] px-4 py-2 transition-colors duration-150 hover:bg-[var(--pop-soft)] hover:border-[var(--pop)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] whitespace-nowrap">
 								{hero.secondaryCta.label}
 							</a>
 						</div>
 					</header>
+					</div>
+					</div>
 
+					{/* 02 Background: soft sage band */}
+					<div className="band band-soft">
+					<div className="band-inner">
 					{/* My path: experience (left) and education (right) on one timeline */}
 					<PathTimeline
 						id="path"
@@ -259,13 +269,23 @@ export default function App() {
 						education={shelves.education}
 						onInternalNavigate={handleInternalNavigate}
 					/>
+					</div>
+					</div>
 
-					{/* 1. Projects shelf */}
+					{/* 03 Selected work: dark showcase */}
+					<div className="band band-dark">
+					<div className="band-inner">
 					<ProjectGrid
 						shelf={shelves.projects}
 						openItemId={openProjectId}
 						onOpenItemChange={setOpenProjectId}
 					/>
+					</div>
+					</div>
+
+					{/* 04 Skills, current work and achievements: light */}
+					<div className="band">
+					<div className="band-inner">
 
 					{/* Toolbox: tabs by group; each tool shows where it was used */}
 					<ToolboxSection
@@ -312,13 +332,21 @@ export default function App() {
 					/>
 					*/}
 
-					{/* 7. Off the clock shelf + pixel fish tank strip */}
-					<ShelfCardList shelf={shelves.offTheClock}>
-						<FishTankStrip />
-					</ShelfCardList>
+					</div>
+					</div>
+
+					{/* 05 Off the clock: soft sage band */}
+					<div className="band band-soft">
+					<div className="band-inner">
+					<ShelfCardList shelf={shelves.offTheClock} />
+					</div>
+					</div>
+
+					<div className="band">
+					<div className="band-inner">
 
 					{/* Footer */}
-					<footer className="mt-4 pt-6 border-t border-[var(--border)] text-[14px] text-[var(--text-muted)] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+					<footer className="mt-4 pt-6 border-t-2 border-[var(--pop-soft)] text-[14px] text-[var(--text-muted)] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
 						<p>{footer.text}</p>
 						<div className="flex items-center gap-3 shrink-0">
 							{footer.links.map((link) => (
@@ -329,13 +357,16 @@ export default function App() {
 									rel="noopener noreferrer"
 									aria-label={link.label}
 									title={link.label}
-									className="p-1 rounded-[6px] text-[var(--text-muted)] opacity-75 hover:opacity-100 hover:bg-[var(--bg-alt)] transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]">
+									className="p-1 rounded-[6px] text-[var(--text-muted)] opacity-75 hover:opacity-100 hover:bg-[var(--pop-soft)] transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]">
 									<PixelIcon name={link.icon} className="w-4 h-4" />
 								</a>
 							))}
 						</div>
 					</footer>
+					</div>
+					</div>
 				</main>
+				<ContactDialog open={contactOpen} onClose={closeContact} />
 			</div>
 		</div>
 	);
