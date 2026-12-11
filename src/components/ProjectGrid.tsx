@@ -16,12 +16,27 @@ const prefersReducedMotion = () =>
 	typeof window !== "undefined" &&
 	window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-// Card thumbnail: the project's own image, or a tinted tile with its pixel icon.
+// Card thumbnail: the card-only image or the project's own image, or a tinted tile with its pixel icon.
 const Thumb: React.FC<{ item: ShelfCardItem; tall?: boolean }> = ({
 	item,
 	tall = false,
-}) =>
-	item.media ? (
+}) => {
+	const cardSrc = !tall ? item.cardImage : undefined;
+	if (cardSrc) {
+		return (
+			<div className="h-[118px] rounded-[12px] overflow-hidden border border-[var(--border)] bg-white">
+				<img
+					src={cardSrc}
+					alt=""
+					aria-hidden="true"
+					loading="lazy"
+					decoding="async"
+					className="w-full h-full object-cover"
+				/>
+			</div>
+		);
+	}
+	return item.media ? (
 		<div
 			className={`${
 				tall ? "h-[220px] sm:h-[260px]" : "h-[118px]"
@@ -43,6 +58,7 @@ const Thumb: React.FC<{ item: ShelfCardItem; tall?: boolean }> = ({
 			<PixelIcon name={item.icon} className={tall ? "w-12 h-12" : "w-10 h-10"} />
 		</div>
 	);
+};
 
 const Tag: React.FC<{ children: React.ReactNode }> = ({ children }) => (
 	<span className="rounded-full bg-[var(--secondary-soft)] text-[var(--secondary-text)] px-2.5 py-0.5 font-mono text-[11.5px] whitespace-nowrap">

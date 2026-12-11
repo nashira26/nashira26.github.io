@@ -132,6 +132,8 @@ export interface ShelfCardItem {
 		alt: string;
 		caption?: string;
 	};
+	/** Image in /public shown only on the project card, in place of media; the pop-up still shows media. */
+	cardImage?: string;
 }
 
 export type CurrentWorkStatus = "In progress" | "Up next" | "Planned";
@@ -420,6 +422,10 @@ export const SITE_CONTENT = {
 					cardTags: ["LightGBM", "FastAPI", "PostgreSQL"],
 					description:
 						"Can sensor readings flag a machine failure before it happens? An end-to-end ML deployment project on AI4I 2020, a public synthetic benchmark of 10,000 milling-machine readings in which only 3.4% are failures. I compared logistic regression, XGBoost and LightGBM with class weights in cross-validation, tracked the runs in MLflow, and kept the failure-type columns out of the inputs, because they give away the answer. The decision threshold favours recall, since a missed failure costs more than a false alarm. A FastAPI service validates each reading, flags inputs outside the training range, and logs every prediction to PostgreSQL for SQL monitoring queries, with pytest, Docker and GitHub Actions CI. The model catches nearly all heat, power and overstrain failures but only 2 of 10 tool-wear failures: those happen at a random point between 200 and 240 minutes of wear, so a single reading can't time them.",
+					media: {
+						src: "/assets/PredMaint.png",
+						alt: "Illustration of a CNC milling machine with a sensor on its spindle sending a wireless signal to a flashing orange alert light",
+					},
 					note: "PR-AUC measures how well failures are ranked above normal readings. The dashed line is the score for always predicting 'no failure': 0.034, the failure rate.",
 					keyResult:
 						"Test PR-AUC 0.904 (baseline 0.034) · 57 of 68 failures caught · 5 false alarms in 2,000 readings",
@@ -531,6 +537,7 @@ export const SITE_CONTENT = {
 						alt: "Diagram of the three models: DailyDialog conversations become context, reply and emotion examples; a baseline gets no emotion, EmoToken adds an emotion token at the start of the decoder, and EmoFusion adds an emotion vector to the encoder input; all are evaluated on the same test set for text quality and emotion alignment.",
 						caption: "How the three models differ (click to enlarge)",
 					},
+					cardImage: "/assets/EmoConCard.png",
 					note: "Emotion macro-F1 scores each emotion separately and averages them, so rare emotions count as much as neutral. A classifier labels each reply's emotion; real human replies score 28.4, which is the practical ceiling.",
 					keyResult:
 						"Emotion macro-F1 18.6% → ~28%, the same score the classifier gives human replies (bootstrap-significant)",
@@ -573,6 +580,11 @@ export const SITE_CONTENT = {
 					cardTags: ["PyTorch", "Opacus", "DP-SGD"],
 					description:
 						"Federated learning keeps phone sensor data on the device, but can the model still be fooled? I trained a 1D CNN for human activity recognition across 10 simulated clients with FedAvg, added DP-SGD clipping and noise with Opacus, and attacked it with white-box PGD. Adding DP-SGD made the model much easier to fool, and federated adversarial training won back part of that robustness. I also learned the hard way that a noise level is not a privacy budget: I had labelled my runs by ε, but computing it properly afterwards showed the noise was far too small for any real privacy guarantee.",
+					media: {
+						src: "/assets/AdvRob.png",
+						alt: "Pipeline diagram of federated activity recognition: on each device, wearable and phone sensor data is collected, preprocessed (filtering, normalisation, segmentation, feature extraction, standardisation, noise removal) and used to train a differentially private deep learning model; local model updates go to a federated learning server, which builds a global model that recognises activities such as walking, running, swimming and climbing stairs.",
+						caption: "The federated learning setup (click to enlarge)",
+					},
 					note: "PGD changes each input feature by at most ε to make the model wrong. Robust accuracy is the accuracy on those attacked inputs.",
 					keyResult:
 						"Robust accuracy at PGD ε = 0.05: 9.2% → 29.6% with adversarial training (single run)",
@@ -616,6 +628,11 @@ export const SITE_CONTENT = {
 						"Comparing Naive Bayes, a neural network and a hybrid of both for heart disease prediction.",
 					description:
 						"Does adding Naive Bayes probabilities to a neural network improve heart disease prediction? A group course project comparing Naive Bayes, a neural network, and a hybrid of the two across three heart disease datasets. The hybrid matched the neural network on the largest dataset but didn't improve on it. The more useful lesson was about class imbalance: on one dataset, every model missed almost all positive cases while still reporting 85% accuracy.",
+					media: {
+						src: "/assets/Hybrid.png",
+						alt: "Pipeline diagram: three cardiovascular disease datasets (CVD, Framingham, Heart Failure) are preprocessed and standardised, then Stage 1 fits Gaussian Naive Bayes to get class probabilities, Stage 2 adds those probabilities to the original features, and Stage 3 trains an MLP classifier on the augmented features.",
+						caption: "How the hybrid model works (click to enlarge)",
+					},
 					tags: ["Python", "scikit-learn", "TensorFlow", "Group project"],
 					href: "https://github.com/nashira26/Hybrid-Naive-Bayes-MLP-for-Cardiovascular-Disease-Prediction",
 					paperHref: "/assets/hybrid.pdf",
@@ -630,22 +647,26 @@ export const SITE_CONTENT = {
 						"A computer vision system that finds and segments defects on printed circuit boards.",
 					description:
 						"A computer vision system for finding and segmenting manufacturing defects on printed circuit boards.",
+					media: {
+						src: "/assets/PCB.png",
+						alt: "Illustration of a green printed circuit board with a magnifying glass over one area, where a broken trace is outlined in an orange box",
+					},
 					tags: ["Python", "Computer Vision"],
 					href: "https://github.com/nashira26/PCB-Defect-Segmentation-System",
 					paperHref: "/assets/Unet.pdf",
 				},
-				{
-					id: "grade-book",
-					title: "Grade-Book",
-					icon: "gradebook",
-					rightLabel: "full-stack",
-					summary:
-						"A MERN app for teachers to manage test marks, generate reports and track student progress.",
-					description:
-						"A full-stack MERN app that helps teachers and school administrators manage term-test marks, generate reports and track how students are doing over time.",
-					tags: ["MongoDB", "Express", "React", "Node.js"],
-					href: "https://github.com/nashira26/Grade-Book",
-				},
+				// {
+				// 	id: "grade-book",
+				// 	title: "Grade-Book",
+				// 	icon: "gradebook",
+				// 	rightLabel: "full-stack",
+				// 	summary:
+				// 		"A MERN app for teachers to manage test marks, generate reports and track student progress.",
+				// 	description:
+				// 		"A full-stack MERN app that helps teachers and school administrators manage term-test marks, generate reports and track how students are doing over time.",
+				// 	tags: ["MongoDB", "Express", "React", "Node.js"],
+				// 	href: "https://github.com/nashira26/Grade-Book",
+				// },
 				{
 					id: "datacentre-reliability-survey",
 					title: "Reliability Modelling in Cloud Data Centers",
@@ -657,6 +678,11 @@ export const SITE_CONTENT = {
 						"How are fault trees and reliability block diagrams used to model cloud data center reliability, and where does the research fall short? A literature survey with a group of three at TMU (2025), reviewing nine studies that use fault tree analysis (FTA) and reliability block diagrams (RBD) to model the reliability of cloud data centers. We built a taxonomy grouping the studies by subsystem (compute, storage, network, power and cooling), modelling approach and the metrics they evaluate.",
 					keyResult:
 						"FTA is mostly used to diagnose multi-cause failures in compute systems; RBD is preferred for evaluating redundancy in power and storage. Most studies model one subsystem in isolation, few use real failure data, and almost none use machine learning, despite the volume of monitoring data data centers produce.",
+					media: {
+						src: "/assets/Datacentre.png",
+						alt: "Diagram of a cloud data centre architecture and how failures depend on each other: an orchestration and management layer sits over applications and services and the storage layers, which depend on the compute layer (servers, hypervisors, VMs, containers); compute, storage and network all depend on the power delivery system (UPS, batteries, generators, PDUs) and the cooling system (chillers, CRAC/CRAH, pumps, cooling towers). A side note links FTA and RBD as the two modelling methods.",
+						caption: "Data centre layers and failure dependencies (click to enlarge)",
+					},
 					tags: [
 						"Reliability engineering",
 						"Fault tree analysis",
