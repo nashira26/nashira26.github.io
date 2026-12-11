@@ -224,7 +224,7 @@ export default function App() {
 			/>
 
 			<div className="flex-1 min-w-0">
-				<main className="w-full max-w-[760px] mx-auto px-5 sm:px-8 pt-10 pb-8 desk:pt-14 desk:pb-12">
+				<main className="w-full max-w-[1000px] mx-auto px-5 sm:px-8 pt-10 pb-8 desk:pt-14 desk:pb-12">
 					{/* Top hero introduction */}
 					<header className="pb-10">
 						<p className="font-mono text-[14px] text-[var(--text-muted)]">

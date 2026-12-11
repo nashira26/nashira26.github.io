@@ -384,6 +384,46 @@ export const SITE_CONTENT = {
 					},
 				},
 				{
+					id: "predictive-maintenance",
+					title: "Predictive Maintenance",
+					icon: "scale-alert",
+					rightLabel: "ML deployment",
+					description:
+						"Can sensor readings flag a machine failure before it happens? An end-to-end ML deployment project on AI4I 2020, a public synthetic benchmark of 10,000 milling-machine readings in which only 3.4% are failures. I compared logistic regression, XGBoost and LightGBM with class weights in cross-validation, tracked the runs in MLflow, and kept the failure-type columns out of the inputs, because they give away the answer. The decision threshold favours recall, since a missed failure costs more than a false alarm. A FastAPI service validates each reading, flags inputs outside the training range, and logs every prediction to PostgreSQL for SQL monitoring queries, with pytest, Docker and GitHub Actions CI. The model catches nearly all heat, power and overstrain failures but only 2 of 10 tool-wear failures: those happen at a random point between 200 and 240 minutes of wear, so a single reading can't time them.",
+					note: "PR-AUC measures how well failures are ranked above normal readings. The dashed line is the score for always predicting 'no failure': 0.034, the failure rate.",
+					keyResult:
+						"Test PR-AUC 0.904 (baseline 0.034) · 57 of 68 failures caught · 5 false alarms in 2,000 readings",
+					chart: {
+						title: "Cross-validated PR-AUC (5-fold)",
+						ariaLabel:
+							"Horizontal bar chart of cross-validated PR-AUC: logistic regression 0.459, XGBoost 0.862, LightGBM 0.862, compared with an always-no-failure baseline at 0.034",
+						baselineValue: 0.034,
+						baselineLabel: "",
+						bars: [
+							{
+								label: "Logistic",
+								value: 0.459,
+								displayValue: "0.459",
+								muted: true,
+							},
+							{ label: "XGBoost", value: 0.862, displayValue: "0.862" },
+							{ label: "LightGBM", value: 0.862, displayValue: "0.862" },
+						],
+					},
+					tags: [
+						"Python",
+						"scikit-learn",
+						"LightGBM",
+						"XGBoost",
+						"MLflow",
+						"FastAPI",
+						"PostgreSQL",
+						"Docker",
+						"GitHub Actions",
+					],
+					href: "https://github.com/nashira26/Predictive-Maintenance",
+				},
+				{
 					id: "llm-judge-uncertainty",
 					title: "LLM-as-a-Judge Uncertainty",
 					icon: "magnifying-glass",
@@ -527,6 +567,18 @@ export const SITE_CONTENT = {
 					paperLabel: "Read the report (PDF) ↗",
 				},
 				{
+					id: "hybrid-nb-mlp-heart-disease",
+					title: "Hybrid Naive Bayes–MLP for Heart Disease",
+					icon: "heart-pulse",
+					rightLabel: "machine learning",
+					description:
+						"Does adding Naive Bayes probabilities to a neural network improve heart disease prediction? A group course project comparing Naive Bayes, a neural network, and a hybrid of the two across three heart disease datasets. The hybrid matched the neural network on the largest dataset but didn't improve on it. The more useful lesson was about class imbalance: on one dataset, every model missed almost all positive cases while still reporting 85% accuracy.",
+					tags: ["Python", "scikit-learn", "TensorFlow", "Group project"],
+					href: "https://github.com/nashira26/Hybrid-Naive-Bayes-MLP-for-Cardiovascular-Disease-Prediction",
+					paperHref: "/assets/hybrid.pdf",
+					paperLabel: "Read the report (PDF) ↗",
+				},
+				{
 					id: "pcb-defect-segmentation",
 					title: "PCB Defect Segmentation",
 					icon: "circuit-board",
@@ -538,16 +590,14 @@ export const SITE_CONTENT = {
 					paperHref: "/assets/Unet.pdf",
 				},
 				{
-					id: "hybrid-nb-mlp-heart-disease",
-					title: "Hybrid Naive Bayes–MLP for Heart Disease",
-					icon: "heart-pulse",
-					rightLabel: "machine learning",
+					id: "grade-book",
+					title: "Grade-Book",
+					icon: "gradebook",
+					rightLabel: "full-stack",
 					description:
-						"Does adding Naive Bayes probabilities to a neural network improve heart disease prediction? A group course project comparing Naive Bayes, a neural network, and a hybrid of the two across three heart disease datasets. The hybrid matched the neural network on the largest dataset but didn't improve on it. The more useful lesson was about class imbalance: on one dataset, every model missed almost all positive cases while still reporting 85% accuracy.",
-					tags: ["Python", "scikit-learn", "TensorFlow", "Group project"],
-					href: "https://github.com/nashira26/Hybrid-Naive-Bayes-MLP-for-Cardiovascular-Disease-Prediction",
-					paperHref: "/assets/hybrid.pdf",
-					paperLabel: "Read the report (PDF) ↗",
+						"A full-stack MERN app that helps teachers and school administrators manage term-test marks, generate reports and track how students are doing over time.",
+					tags: ["MongoDB", "Express", "React", "Node.js"],
+					href: "https://github.com/nashira26/Grade-Book",
 				},
 				{
 					id: "datacentre-reliability-survey",
@@ -566,16 +616,6 @@ export const SITE_CONTENT = {
 					paperHref: "/assets/Datacentre.pdf",
 					paperLabel: "Read the report (PDF) ↗",
 				},
-				{
-					id: "grade-book",
-					title: "Grade-Book",
-					icon: "gradebook",
-					rightLabel: "full-stack",
-					description:
-						"A full-stack MERN app that helps teachers and school administrators manage term-test marks, generate reports and track how students are doing over time.",
-					tags: ["MongoDB", "Express", "React", "Node.js"],
-					href: "https://github.com/nashira26/Grade-Book",
-				},
 			],
 			footerLink: {
 				label: "everything else on GitHub ↗",
@@ -590,16 +630,10 @@ export const SITE_CONTENT = {
 			lastUpdated: "December 2026",
 			items: [
 				{
-					title: "CareQ with LangGraph",
+					title: "Predictive maintenance on Cloud Run",
 					description:
-						"Rebuilding CareQ's assistant as a LangGraph workflow and comparing it with my hand-built agent on the same test set.",
-					status: "In Progress",
-				},
-				{
-					title: "Predictive maintenance",
-					description:
-						"Training XGBoost and LightGBM to predict machine failures, tracked in MLflow and served as an API with FastAPI and Docker on Cloud Run.",
-					status: "Up next",
+						"Deploying the trained failure-prediction API to Google Cloud Run and measuring its latency and error rate.",
+					status: "In progress",
 				},
 				{
 					title: "Fine-tuned LLM judge",
@@ -646,7 +680,7 @@ export const SITE_CONTENT = {
 					start: "2023-08",
 					end: "2025-09",
 					description:
-						"Built a multi-tenant maintenance-management SaaS serving 3 enterprise clients. I wrote backend microservices and REST APIs in Node.js, Express, TypeScript and MongoDB across 7+ services (work orders, assets, customers, sites, analytics and the API gateway), built React/Next.js frontends from Figma designs, and delivered a contract-management module end to end, from clause and template versioning to staged review-and-approval workflows, pricing, reporting and email notifications. I also set up role-based access control with Auth0 and JWT (page-level restrictions and per-role data scoping), made the APIs 30% faster through query and schema refactoring, standardised error handling across services, and load-tested with Artillery. I contributed to migrating the core frontend to Next.js, and mentored 4+ interns and the web team through JavaScript, React/Redux and backend training sessions.",
+						"Built a multi-tenant maintenance-management SaaS serving 3 enterprise clients. I wrote backend microservices and REST APIs in Node.js, Express, TypeScript and MongoDB across 7+ services (work orders, assets, customers, sites, analytics and the API gateway), and delivered a contract-management module end to end, from clause and template versioning to staged review-and-approval workflows, pricing, reporting and email notifications. I also set up role-based access control with Auth0 and JWT (page-level restrictions and per-role data scoping), made the APIs 30% faster through query and schema refactoring, and standardised error handling across services. I contributed to migrating the core frontend to Next.js, built frontends from Figma designs for other client projects, and mentored 4+ interns and the web team through JavaScript, React/Redux and backend training sessions.",
 					href: "https://www.fieldsmart.io/",
 					linkLabel: "Fieldsmart, what I worked on ↗",
 					tags: [
@@ -822,6 +856,9 @@ export const SITE_CONTENT = {
 						"TensorFlow",
 						"Hugging Face Transformers",
 						"scikit-learn",
+						"XGBoost",
+						"LightGBM",
+						"MLflow",
 						"NumPy",
 						"pandas",
 						"NLP",
@@ -884,7 +921,7 @@ export const SITE_CONTENT = {
 						"AWS",
 						"GCP",
 						"Playwright",
-						"Artillery",
+						"GitHub Actions",
 						"Figma",
 						"Render",
 					],
