@@ -706,7 +706,7 @@ export const SITE_CONTENT = {
 					icon: "shelf-research",
 					logo: "/logos/trustworthy-ai-lab.png",
 					summary:
-						"Research on when Uncertainty quantification of LLM-as-a-Judege toxicity detection, supervised by Dr. Reza Samavi.",
+						"Research on Uncertainty quantification of LLM-as-a-Judege toxicity detection, supervised by Dr. Reza Samavi.",
 					start: "2026-03",
 					end: "2026-08",
 					affiliation: {
@@ -847,7 +847,7 @@ export const SITE_CONTENT = {
 					summary:
 						"Machine learning, deep learning and secure ML, with research in trustworthy AI.",
 					start: "2025-09",
-					end: "2026-08",
+					end: "2026-09",
 					keyResult: "GPA: 4.17 / 4.33",
 					labeledTags: {
 						label: "Relevant coursework:",
