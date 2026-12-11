@@ -5,15 +5,19 @@ import {
 	InternalActionLink,
 	SITE_CONTENT,
 } from "./content";
-import { Sidebar } from "./components/Sidebar";
+import { TopBar } from "./components/TopBar";
+// import { AboutSection } from "./components/AboutSection";
 import { PixelIcon } from "./components/PixelIcons";
 import { ShelfCardList } from "./components/ShelfCardList";
 import { FishTankStrip } from "./components/FishTankStrip";
-import { AchievementList } from "./components/AchievementList";
+import { AchievementsSection } from "./components/AchievementsSection";
+import { ToolboxSection } from "./components/ToolboxSection";
+import { ProjectGrid } from "./components/ProjectGrid";
+import { PathTimeline } from "./components/PathTimeline";
 
 const THEME_STORAGE_KEY = "nashira-theme";
-const ACCENT_STORAGE_KEY = "nashira-accent";
-const VALID_ACCENTS: AccentId[] = ["teal", "coral", "kelp", "blue", "goldfish"];
+// The site uses one fixed accent colour (the picker is hidden).
+const SITE_ACCENT: AccentId = "blue";
 
 let hasLoggedConsoleGreeting = false;
 
@@ -45,27 +49,13 @@ function getInitialTheme(): boolean {
 	}
 }
 
-function getInitialAccent(): AccentId {
-	if (typeof window === "undefined") return "teal";
-	try {
-		const saved = localStorage.getItem(ACCENT_STORAGE_KEY) as AccentId | null;
-		if (saved && VALID_ACCENTS.includes(saved)) {
-			return saved;
-		}
-	} catch {
-		// ignore storage errors
-	}
-	return "teal";
-}
-
 export default function App() {
 	const [isDark, setIsDark] = useState<boolean>(getInitialTheme);
-	const [accent, setAccent] = useState<AccentId>(getInitialAccent);
+	const accent = SITE_ACCENT;
 	const [activeSection, setActiveSection] = useState<string>(
 		SITE_CONTENT.nav[0].id
 	);
 	const [openProjectId, setOpenProjectId] = useState<string | null>(null);
-	const [isJourneyOpen, setIsJourneyOpen] = useState<boolean>(false);
 
 	// Styled browser console greeting on initial page load
 	useEffect(() => {
@@ -73,7 +63,7 @@ export default function App() {
 			hasLoggedConsoleGreeting = true;
 			console.log(
 				`%c${SITE_CONTENT.consoleGreeting}`,
-				"color: #1F8A82; background: #F8F4E6; border: 1px solid #E5DCBD; border-radius: 6px; padding: 6px 10px; font-family: monospace; font-size: 13px; font-weight: 600;"
+				"color: #2A67A5; background: #F8F4E6; border: 1px solid #E5DCBD; border-radius: 6px; padding: 6px 10px; font-family: monospace; font-size: 13px; font-weight: 600;"
 			);
 		}
 	}, []);
@@ -177,15 +167,6 @@ export default function App() {
 		});
 	};
 
-	const handleSelectAccent = (nextAccent: AccentId) => {
-		setAccent(nextAccent);
-		try {
-			localStorage.setItem(ACCENT_STORAGE_KEY, nextAccent);
-		} catch {
-			// ignore storage errors
-		}
-	};
-
 	const handleInternalNavigate = (action: InternalActionLink) => {
 		if (action.targetShelfId === "projects") {
 			setOpenProjectId(action.targetItemId);
@@ -213,18 +194,16 @@ export default function App() {
 	return (
 		<div
 			id="top"
-			className="min-h-screen flex flex-col desk:flex-row bg-[var(--bg)] text-[var(--text)] transition-colors duration-150">
-			<Sidebar
+			className="min-h-screen flex flex-col bg-[var(--bg)] text-[var(--text)] transition-colors duration-150">
+			<TopBar
 				activeSection={activeSection}
 				onSelectSection={setActiveSection}
 				isDark={isDark}
 				onToggleTheme={handleToggleTheme}
-				accent={accent}
-				onSelectAccent={handleSelectAccent}
 			/>
 
 			<div className="flex-1 min-w-0">
-				<main className="w-full max-w-[1000px] mx-auto px-5 sm:px-8 pt-10 pb-8 desk:pt-14 desk:pb-12">
+				<main className="w-full max-w-[1120px] mx-auto px-5 sm:px-8 pt-10 pb-8 desk:pt-14 desk:pb-12">
 					{/* Top hero introduction */}
 					<header className="pb-10">
 						<p className="font-mono text-[14px] text-[var(--text-muted)]">
@@ -270,63 +249,44 @@ export default function App() {
 						</div>
 					</header>
 
-					{/* 4. Education shelf */}
-					<ShelfCardList shelf={shelves.education} hideItemIcons />
-
-					{/* 2. Experience shelf */}
-					<ShelfCardList
-						shelf={shelves.experience}
+					{/* My path: experience (left) and education (right) on one timeline */}
+					<PathTimeline
+						id="path"
+						title="Background"
+						icon="shelf-experience"
+						// description="Where I've worked and studied."
+						experience={shelves.experience}
+						education={shelves.education}
 						onInternalNavigate={handleInternalNavigate}
-						hideItemIcons
 					/>
 
 					{/* 1. Projects shelf */}
-					<ShelfCardList
+					<ProjectGrid
 						shelf={shelves.projects}
 						openItemId={openProjectId}
 						onOpenItemChange={setOpenProjectId}
-						hideItemIcons
 					/>
 
-					{/* 5. Toolbox shelf (always visible) */}
-					<section
+					{/* Toolbox: tabs by group; each tool shows where it was used */}
+					<ToolboxSection
 						id={shelves.toolbox.id}
-						className="scroll-mt-20 desk:scroll-mt-10 border-t border-[var(--border)] py-9">
-						<div className="flex items-center gap-3">
-							<PixelIcon
-								name={shelves.toolbox.icon}
-								className="w-[28px] h-[28px] shrink-0"
-							/>
-							<h2 className="font-display text-[1.45rem] font-semibold tracking-tight text-[var(--text)]">
-								{shelves.toolbox.title}
-							</h2>
-						</div>
-
-						<p className="mt-1.5 mb-5 text-[var(--text-muted)]">
-							{shelves.toolbox.description}
-						</p>
-
-						<div className="space-y-4">
-							{shelves.toolbox.groups.map((group) => (
-								<div
-									key={group.label}
-									className="flex flex-col sm:flex-row sm:items-baseline gap-2 sm:gap-4">
-									<span className="font-mono text-[13px] text-[var(--text-muted)] sm:w-32 sm:whitespace-nowrap shrink-0">
-										{group.label}
-									</span>
-									<div className="flex flex-wrap gap-1.5">
-										{group.items.map((tech) => (
-											<span
-												key={tech}
-												className="rounded-[8px] bg-[var(--bg-alt)] border border-[var(--border)] px-2.5 py-1 text-[13.5px] text-[var(--text)] whitespace-nowrap">
-												{tech}
-											</span>
-										))}
-									</div>
-								</div>
-							))}
-						</div>
-					</section>
+						title={shelves.toolbox.title}
+						icon={shelves.toolbox.icon}
+						description={shelves.toolbox.description}
+						groups={shelves.toolbox.groups}
+						alsoUsedIn={shelves.toolbox.alsoUsedIn}
+						projects={shelves.projects.items}
+						experience={shelves.experience.items}
+						onOpenProject={setOpenProjectId}
+						onGoToPath={() =>
+							document.getElementById("path")?.scrollIntoView({
+								behavior: window.matchMedia("(prefers-reduced-motion: reduce)")
+									.matches
+									? "auto"
+									: "smooth",
+							})
+						}
+					/>
 
 					{/* Currently working on (descriptions always visible) */}
 					<ShelfCardList
@@ -337,69 +297,20 @@ export default function App() {
 					/>
 
 					{/* 3. Achievements shelf */}
-					<AchievementList
+					<AchievementsSection
 						shelf={shelves.achievements}
 						onInternalNavigate={handleInternalNavigate}
 					/>
 
-					{/* 6. Journey section (between Toolbox and Off the clock) */}
-					<section
+					{/* About me: hidden for now. Uncomment (and its import and nav entry) to show it again.
+					<AboutSection
 						id={shelves.journey.id}
-						className="scroll-mt-20 desk:scroll-mt-10 border-t border-[var(--border)] py-9">
-						<h2>
-							<button
-								type="button"
-								id="journey-toggle"
-								aria-expanded={isJourneyOpen}
-								aria-controls="journey-panel"
-								onClick={() => setIsJourneyOpen((open) => !open)}
-								className="group flex items-center gap-3 text-left cursor-pointer rounded-[8px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]">
-								<PixelIcon
-									name={shelves.journey.icon}
-									className="w-[28px] h-[28px] shrink-0"
-								/>
-								<span className="font-display text-[1.45rem] font-semibold tracking-tight text-[var(--text)] group-hover:text-[var(--accent)] transition-colors duration-150">
-									{shelves.journey.title}
-								</span>
-								<svg
-									viewBox="0 0 16 16"
-									fill="none"
-									aria-hidden="true"
-									className={`w-4 h-4 shrink-0 transition-transform duration-200 motion-reduce:transition-none ${
-										isJourneyOpen
-											? "rotate-180 text-[var(--accent)]"
-											: "text-[var(--text-muted)] group-hover:text-[var(--accent)]"
-									}`}>
-									<path
-										d="M4 6L8 10L12 6"
-										stroke="currentColor"
-										strokeWidth="1.6"
-										strokeLinecap="round"
-										strokeLinejoin="round"
-									/>
-								</svg>
-							</button>
-						</h2>
-
-						<div
-							id="journey-panel"
-							role="region"
-							aria-labelledby="journey-toggle"
-							aria-hidden={!isJourneyOpen}
-							className={`grid transition-[grid-template-rows,opacity] duration-200 ease-out motion-reduce:transition-none ${
-								isJourneyOpen
-									? "grid-rows-[1fr] opacity-100"
-									: "grid-rows-[0fr] opacity-0"
-							}`}>
-							<div className="overflow-hidden">
-								<div className="pt-5 space-y-3.5 max-w-[65ch] text-[var(--text)]">
-									{shelves.journey.paragraphs.map((paragraph, idx) => (
-										<p key={idx}>{paragraph}</p>
-									))}
-								</div>
-							</div>
-						</div>
-					</section>
+						title={shelves.journey.title}
+						icon={shelves.journey.icon}
+						paragraphs={shelves.journey.paragraphs}
+						facts={shelves.journey.facts}
+					/>
+					*/}
 
 					{/* 7. Off the clock shelf + pixel fish tank strip */}
 					<ShelfCardList shelf={shelves.offTheClock}>

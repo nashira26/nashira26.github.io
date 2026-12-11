@@ -8,7 +8,8 @@ interface SidebarProps {
 	isDark: boolean;
 	onToggleTheme: () => void;
 	accent: AccentId;
-	onSelectAccent: (accent: AccentId) => void;
+	/** Leave out to hide the accent picker (the site uses one fixed accent). */
+	onSelectAccent?: (accent: AccentId) => void;
 }
 
 export const Sidebar: React.FC<SidebarProps> = ({
@@ -79,7 +80,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
 								role="menuitemradio"
 								aria-checked={selected}
 								onClick={() => {
-									onSelectAccent(opt.id);
+									onSelectAccent?.(opt.id);
 									setPickerOpen(false);
 								}}
 								className={`w-full flex items-center gap-2.5 px-2.5 py-1.5 rounded-[6px] text-left font-mono text-[12.5px] transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--accent)] ${
@@ -231,7 +232,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
 					</a>
 
 					<div className="flex items-center gap-0.5 shrink-0">
-						{renderAccentPicker(pickerRefDesktop)}
+						{onSelectAccent && renderAccentPicker(pickerRefDesktop)}
 						{renderThemeButton()}
 					</div>
 				</div>
@@ -261,7 +262,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
 					</a>
 
 					<div className="flex items-center gap-1 shrink-0">
-						{renderAccentPicker(pickerRefMobile)}
+						{onSelectAccent && renderAccentPicker(pickerRefMobile)}
 						{renderThemeButton()}
 						<button
 							type="button"

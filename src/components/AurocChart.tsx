@@ -13,7 +13,8 @@ interface AurocChartProps {
 export const AurocChart: React.FC<AurocChartProps> = ({ data }) => {
 	const trackStart = 78;
 	const trackWidth = 310;
-	const baselineX = trackStart + data.baselineValue * trackWidth;
+	const hasBaseline = data.baselineValue !== undefined;
+	const baselineX = trackStart + (data.baselineValue ?? 0) * trackWidth;
 	const barsBottom = 32 + data.bars.length * 32; // 96 for 2 bars, 128 for 3
 	const height = barsBottom + 30;
 
@@ -82,6 +83,7 @@ export const AurocChart: React.FC<AurocChartProps> = ({ data }) => {
 				})}
 
 				{/* Dashed vertical line at 0.5 ("coin flip") */}
+				{hasBaseline && (
 				<line
 					x1={baselineX}
 					y1="26"
@@ -91,6 +93,7 @@ export const AurocChart: React.FC<AurocChartProps> = ({ data }) => {
 					strokeWidth="1.5"
 					strokeDasharray="3 3"
 				/>
+				)}
 
 				{/* Axis endpoints and coin-flip label */}
 				<text
@@ -100,6 +103,7 @@ export const AurocChart: React.FC<AurocChartProps> = ({ data }) => {
 					fontSize="10.5">
 					0.0
 				</text>
+				{hasBaseline && (
 				<text
 					x={baselineX}
 					y={barsBottom + 17}
@@ -108,6 +112,7 @@ export const AurocChart: React.FC<AurocChartProps> = ({ data }) => {
 					fontSize="11">
 					{data.baselineLabel}
 				</text>
+				)}
 				<text
 					x={trackStart + trackWidth}
 					y={barsBottom + 17}

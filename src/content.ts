@@ -65,8 +65,8 @@ export interface ChartBar {
 export interface AurocChartData {
 	title: string;
 	ariaLabel: string;
-	baselineValue: number;
-	baselineLabel: string;
+	baselineValue?: number;
+	baselineLabel?: string;
 	bars: ChartBar[];
 }
 
@@ -105,6 +105,10 @@ export interface ShelfCardItem {
 	end?: string;
 	accentBadge?: string;
 	rightLabel?: string;
+	/** One line shown on the project card (the full description opens in the pop-up). */
+	summary?: string;
+	/** Up to three tags shown on the project card; defaults to the first three tags. */
+	cardTags?: string[];
 	description?: string;
 	/** Small muted monospace note shown under the description. */
 	note?: string;
@@ -196,6 +200,8 @@ export interface JourneyShelf {
 	title: string;
 	icon: PixelIconId;
 	paragraphs: string[];
+	/** Short facts shown in a card beside the story. */
+	facts: { label: string; value: string }[];
 }
 
 export interface FooterIconLink {
@@ -283,13 +289,12 @@ export const SITE_CONTENT = {
 	] satisfies AccentOption[],
 
 	nav: [
-		{ id: "education", label: "Education", icon: "shelf-background" },
-		{ id: "experience", label: "Experience", icon: "shelf-experience" },
+		{ id: "path", label: "Background", icon: "shelf-experience" },
 		{ id: "projects", label: "Projects", icon: "shelf-swe" },
-		{ id: "toolbox", label: "Toolbox", icon: "shelf-toolbox" },
+		{ id: "toolbox", label: "Skills", icon: "shelf-toolbox" },
 		{ id: "now", label: "Now", icon: "hourglass" },
 		{ id: "achievements", label: "Achievements", icon: "trophy" },
-		{ id: "journey", label: "Journey", icon: "sprout" },
+		// { id: "journey", label: "About me", icon: "sprout" },
 		{ id: "off-the-clock", label: "Off the clock", icon: "shelf-offclock" },
 	] satisfies NavItem[],
 
@@ -316,7 +321,7 @@ export const SITE_CONTENT = {
 			label: "Email",
 			href: "mailto:fathimanashira@gmail.com",
 			icon: "email",
-			external: false,
+			external: true,
 		},
 	] satisfies SocialLink[],
 
@@ -331,11 +336,10 @@ export const SITE_CONTENT = {
 	hero: {
 		greeting: "hi, I'm",
 		name: "Nashira",
-		location: "Based in Toronto",
+		location: "Based in Toronto, Canada",
 		intro:
-			"I am a Software Engineer with 2+ years of experience. Recently graduated with a MEng in AI at Toronto Metropolitan University. This is my little corner of the internet, where I keep what I've built and studied.",
-		availability:
-			"currently looking for AI/ML & software engineering roles in Toronto",
+			"I am a Software Engineer with 2+ years of experience. MEng in AI graduate from Toronto Metropolitan University. This is my little corner of the internet, where I keep what I've built and studied.",
+		availability: "currently looking for AI/ML & software engineering roles",
 		primaryCta: {
 			label: "See my work",
 			href: "#projects",
@@ -351,7 +355,7 @@ export const SITE_CONTENT = {
 			id: "projects",
 			title: "Projects",
 			icon: "shelf-swe",
-			description: "Research and things I've built.",
+			// description: "Research and things I've built.",
 			columns: 1,
 			items: [
 				{
@@ -359,7 +363,10 @@ export const SITE_CONTENT = {
 					title: "CareQ",
 					icon: "child-care",
 					rightLabel: "AI agent · hackathon",
-					accentBadge: "🥉 3rd place · WAI Hackathon 2026",
+					accentBadge: "🥉 3rd place · Women in AI Canada Hackathon 2026",
+					summary:
+						"Ontario's child-care waitlists management portal for parents and centres, with an AI assistant that answers from centre handbooks.",
+					cardTags: ["RAG", "Gemini", "MongoDB Atlas"],
 					description:
 						"One portal for Ontario's fragmented child-care waitlists, built with Team Coalesce for the Women in AI Canada Hackathon 2026, where we placed 3rd. A full-stack app with separate parent and child-care-centre portals, session-based authentication and role-based data access across 1,102 licensed Ontario centres, with deterministic search ranking. A RAG pipeline over centre handbooks and the 283-page provincial licensing manual (heading-aware chunking, Gemini embeddings, MongoDB Atlas Vector Search) grounds answers in cited sources. A Gemini tool-calling agent combines document retrieval and application-data queries, with guardrails enforced in code: every quote is checked word for word against its source, and questions about waitlist positions or predictions are refused by a rule before reaching the model. An evaluation suite, a red-team check and about 200 unit tests measure it, and the document search is also available as a read-only MCP server for assistants like Claude Desktop.",
 					keyResult:
@@ -388,6 +395,9 @@ export const SITE_CONTENT = {
 					title: "Predictive Maintenance",
 					icon: "scale-alert",
 					rightLabel: "ML deployment",
+					summary:
+						"Predicting rare machine failures from sensor readings, served as a monitored prediction API.",
+					cardTags: ["LightGBM", "FastAPI", "PostgreSQL"],
 					description:
 						"Can sensor readings flag a machine failure before it happens? An end-to-end ML deployment project on AI4I 2020, a public synthetic benchmark of 10,000 milling-machine readings in which only 3.4% are failures. I compared logistic regression, XGBoost and LightGBM with class weights in cross-validation, tracked the runs in MLflow, and kept the failure-type columns out of the inputs, because they give away the answer. The decision threshold favours recall, since a missed failure costs more than a false alarm. A FastAPI service validates each reading, flags inputs outside the training range, and logs every prediction to PostgreSQL for SQL monitoring queries, with pytest, Docker and GitHub Actions CI. The model catches nearly all heat, power and overstrain failures but only 2 of 10 tool-wear failures: those happen at a random point between 200 and 240 minutes of wear, so a single reading can't time them.",
 					note: "PR-AUC measures how well failures are ranked above normal readings. The dashed line is the score for always predicting 'no failure': 0.034, the failure rate.",
@@ -428,6 +438,9 @@ export const SITE_CONTENT = {
 					title: "LLM-as-a-Judge Uncertainty",
 					icon: "magnifying-glass",
 					rightLabel: "research",
+					summary:
+						"Testing whether an AI safety judge's uncertainty can show when its verdict is wrong.",
+					cardTags: ["Python", "Hugging Face", "scikit-learn"],
 					description:
 						"LLMs are increasingly used to judge whether content is safe, but how do you know when the judge itself is wrong? For my MEng research at TMU's Trustworthy AI Lab, I built a Python framework that samples a judge 10 times per input and tests whether disagreement between the samples predicts its mistakes. I compared 14 uncertainty methods across six safety datasets and four judge models. Methods that compare explanations by entailment or word overlap work well on some datasets, but ACSE, an embedding-based method, stays near chance on all six, because the judge's explanations look almost identical to its encoder. Most errors also happen when all 10 samples agree, so consistency alone cannot catch them.",
 					media: {
@@ -470,6 +483,8 @@ export const SITE_CONTENT = {
 					title: "AI Web-Form Agent",
 					icon: "robot-hand",
 					rightLabel: "AI agent",
+					summary:
+						"An AI agent that fills and submits web forms in a real browser, and checks its own work.",
 					description:
 						"Most form-filling bots break when a page changes. This one looks at the page first. Gemini drives a real Playwright browser through tool calls in an observe-and-act loop, working from a short list of what's on screen rather than hardcoded selectors. It doesn't take its own word for it: every filled value is read back, and a run only counts when the page shows a confirmation. It runs from the command line, an HTTP API with input validation, or a scheduler that prevents overlapping runs.",
 
@@ -486,6 +501,9 @@ export const SITE_CONTENT = {
 					title: "Emotion-Conditioned Dialogue Generation",
 					icon: "speech-bubble",
 					rightLabel: "NLP · fine-tuning",
+					summary:
+						"Fine-tuning BART to reply with a chosen emotion, and measuring whether it does.",
+					cardTags: ["PyTorch", "BART", "Hugging Face"],
 					description:
 						"Teaching a dialogue model to reply with a chosen emotion, and measuring whether it actually does. I fine-tuned BART on DailyDialog and compared two ways of giving it the emotion: an emotion token at the start of the decoder's output, and a learned emotion vector added to the encoder's input. Both were tested against a baseline with no emotion information on the same 6,740 test examples. Both methods were equally good at following the emotion, but the token method kept better wording. It started as a course project; when I rebuilt it, I found one missing token at generation time had been hiding the token method's whole gain. It also showed why accuracy misleads on imbalanced data: always predicting \"neutral\" scored 81% accuracy but the lowest macro-F1.",
 					media: {
@@ -528,8 +546,11 @@ export const SITE_CONTENT = {
 				{
 					id: "adversarial-robustness-fl",
 					title: "Adversarial Robustness in Federated Learning",
-					icon: "shield",
+					icon: "lock",
 					rightLabel: "privacy · security",
+					summary:
+						"Testing how private federated learning holds up against adversarial attacks.",
+					cardTags: ["PyTorch", "Opacus", "DP-SGD"],
 					description:
 						"Federated learning keeps phone sensor data on the device, but can the model still be fooled? I trained a 1D CNN for human activity recognition across 10 simulated clients with FedAvg, added DP-SGD clipping and noise with Opacus, and attacked it with white-box PGD. Adding DP-SGD made the model much easier to fool, and federated adversarial training won back part of that robustness. I also learned the hard way that a noise level is not a privacy budget: I had labelled my runs by ε, but computing it properly afterwards showed the noise was far too small for any real privacy guarantee.",
 					note: "PGD changes each input feature by at most ε to make the model wrong. Robust accuracy is the accuracy on those attacked inputs.",
@@ -571,6 +592,8 @@ export const SITE_CONTENT = {
 					title: "Hybrid Naive Bayes–MLP for Heart Disease",
 					icon: "heart-pulse",
 					rightLabel: "machine learning",
+					summary:
+						"Comparing Naive Bayes, a neural network and a hybrid of both for heart disease prediction.",
 					description:
 						"Does adding Naive Bayes probabilities to a neural network improve heart disease prediction? A group course project comparing Naive Bayes, a neural network, and a hybrid of the two across three heart disease datasets. The hybrid matched the neural network on the largest dataset but didn't improve on it. The more useful lesson was about class imbalance: on one dataset, every model missed almost all positive cases while still reporting 85% accuracy.",
 					tags: ["Python", "scikit-learn", "TensorFlow", "Group project"],
@@ -583,6 +606,8 @@ export const SITE_CONTENT = {
 					title: "PCB Defect Segmentation",
 					icon: "circuit-board",
 					rightLabel: "computer vision",
+					summary:
+						"A computer vision system that finds and segments defects on printed circuit boards.",
 					description:
 						"A computer vision system for finding and segmenting manufacturing defects on printed circuit boards.",
 					tags: ["Python", "Computer Vision"],
@@ -594,6 +619,8 @@ export const SITE_CONTENT = {
 					title: "Grade-Book",
 					icon: "gradebook",
 					rightLabel: "full-stack",
+					summary:
+						"A MERN app for teachers to manage test marks, generate reports and track student progress.",
 					description:
 						"A full-stack MERN app that helps teachers and school administrators manage term-test marks, generate reports and track how students are doing over time.",
 					tags: ["MongoDB", "Express", "React", "Node.js"],
@@ -604,6 +631,8 @@ export const SITE_CONTENT = {
 					title: "Reliability Modelling in Cloud Data Centers",
 					icon: "server-rack",
 					rightLabel: "literature survey",
+					summary:
+						"A literature survey of how fault trees and reliability diagrams model cloud data centre reliability.",
 					description:
 						"How are fault trees and reliability block diagrams used to model cloud data center reliability, and where does the research fall short? A literature survey with a group of three at TMU (2025), reviewing nine studies that use fault tree analysis (FTA) and reliability block diagrams (RBD) to model the reliability of cloud data centers. We built a taxonomy grouping the studies by subsystem (compute, storage, network, power and cooling), modelling approach and the metrics they evaluate.",
 					keyResult:
@@ -656,6 +685,8 @@ export const SITE_CONTENT = {
 					title: "Graduate Student Researcher, Trustworthy AI Lab, TMU",
 					icon: "shelf-research",
 					logo: "/logos/trustworthy-ai-lab.png",
+					summary:
+						"Research on when Uncertainty quantification of LLM-as-a-Judege toxicity detection, supervised by Dr. Reza Samavi.",
 					start: "2026-03",
 					end: "2026-08",
 					affiliation: {
@@ -677,6 +708,8 @@ export const SITE_CONTENT = {
 					title: "Software Engineer, Encyte (Pvt) Ltd, Sri Lanka",
 					icon: "server-rack",
 					logo: "/logos/encyte.png",
+					summary:
+						"Built production SaaS applications, backend services and full-stack systems.",
 					start: "2023-08",
 					end: "2025-09",
 					description:
@@ -700,11 +733,11 @@ export const SITE_CONTENT = {
 			id: "achievements",
 			title: "Achievements & certifications",
 			icon: "trophy",
-			description: "Things I'm proud of.",
+			// description: "Things I'm proud of.",
 			items: [
 				{
 					id: "wai-hackathon-2026",
-					title: "3rd Place, WAI Canada Hackathon 2026",
+					title: "3rd Place, Women in AI Canada Hackathon 2026",
 					issuer: "Women in AI",
 					logo: "/logos/wai.png",
 					start: "2026-11",
@@ -724,6 +757,22 @@ export const SITE_CONTENT = {
 					start: "2026-02",
 					end: "2026-02",
 					href: "https://drive.google.com/file/d/1VKw5HYxkyPbV4gzCgKJbRvljbmPSBRU_/view?usp=sharing",
+				},
+				{
+					id: "aws-cloud-practitioner",
+					title: "AWS Cloud Practitioner Essentials",
+					issuer: "edX",
+					start: "2023-07",
+					end: "2023-07",
+					href: "https://courses.edx.org/certificates/3cbd68a7e7bf43c78033200abb0e20d2",
+				},
+				{
+					id: "agile-scrum",
+					title: "Agile and Scrum Fundamentals",
+					issuer: "IBM via edX",
+					start: "2024-01",
+					end: "2024-01",
+					href: "https://courses.edx.org/certificates/70ead67c5efc43608284fce335249e8a",
 				},
 				{
 					id: "sliit-ai-ml-engineer",
@@ -750,14 +799,7 @@ export const SITE_CONTENT = {
 					end: "2024-05",
 					href: "https://www.coursera.org/account/accomplishments/specialization/JVR8LEPJREUH",
 				},
-				{
-					id: "agile-scrum",
-					title: "Agile and Scrum Fundamentals",
-					issuer: "IBM via edX",
-					start: "2024-01",
-					end: "2024-01",
-					href: "https://courses.edx.org/certificates/70ead67c5efc43608284fce335249e8a",
-				},
+
 				{
 					id: "gssoc-2023",
 					title: "Open Source Contributor",
@@ -765,14 +807,6 @@ export const SITE_CONTENT = {
 					start: "2023-05",
 					end: "2023-08",
 					href: "https://gssoc.girlscript.org/",
-				},
-				{
-					id: "aws-cloud-practitioner",
-					title: "AWS Cloud Practitioner Essentials",
-					issuer: "edX",
-					start: "2023-07",
-					end: "2023-07",
-					href: "https://courses.edx.org/certificates/3cbd68a7e7bf43c78033200abb0e20d2",
 				},
 			],
 		} satisfies AchievementsShelf,
@@ -790,6 +824,8 @@ export const SITE_CONTENT = {
 						"MEng in Artificial Intelligence, Toronto Metropolitan University",
 					icon: "shelf-background",
 					logo: "/logos/tmu.png",
+					summary:
+						"Machine learning, deep learning and secure ML, with research in trustworthy AI.",
 					start: "2025-09",
 					end: "2026-08",
 					keyResult: "GPA: 4.17 / 4.33",
@@ -814,6 +850,7 @@ export const SITE_CONTENT = {
 						"BSc (Hons) Materials Science & Engineering, University of Moratuwa",
 					icon: "degree-scroll",
 					logo: "/logos/moratuwa.png",
+					summary: "Materials science with programming and maths modules",
 					start: "2017-10",
 					end: "2022-07",
 					accentBadge: "📄 published",
@@ -845,9 +882,41 @@ export const SITE_CONTENT = {
 
 		toolbox: {
 			id: "toolbox",
-			title: "Toolbox",
+			title: "Skills",
 			icon: "shelf-toolbox",
-			description: "What I reach for.",
+			// description: "What I reach for. Pick a tool to see where I used it.",
+			// Where tools were used when no project or job tag names them (ids of projects or jobs):
+			alsoUsedIn: {
+				JavaScript: ["swe-encyte", "grade-book"],
+				SQL: ["predictive-maintenance"],
+				NumPy: ["predictive-maintenance"],
+				pandas: ["predictive-maintenance"],
+				NLP: ["llm-judge-uncertainty"],
+				embeddings: ["careq", "llm-judge-uncertainty"],
+				"LLM agents & function calling": ["careq", "ai-web-form-agent"],
+				"prompt engineering": [
+					"careq",
+					"ai-web-form-agent",
+					"llm-judge-uncertainty",
+				],
+				guardrails: ["careq"],
+				"conformal prediction": ["llm-judge-uncertainty"],
+				"LLM-as-a-Judge evaluation": ["llm-judge-uncertainty"],
+				"REST APIs": [
+					"swe-encyte",
+					"careq",
+					"ai-web-form-agent",
+					"predictive-maintenance",
+				],
+				Express: ["swe-encyte"],
+				"Node.js": ["careq"],
+				JWT: ["swe-encyte"],
+				RBAC: ["swe-encyte", "careq"],
+				Redux: ["swe-encyte"],
+				Git: ["swe-encyte", "careq", "predictive-maintenance"],
+				Figma: ["swe-encyte"],
+				Render: ["careq"],
+			} as Record<string, string[]>,
 			groups: [
 				{
 					label: "AI & ML",
@@ -931,8 +1000,26 @@ export const SITE_CONTENT = {
 
 		journey: {
 			id: "journey",
-			title: "a little about my journey",
+			title: "About me",
 			icon: "sprout",
+			facts: [
+				{
+					label: "From",
+					value: "Sri Lanka's hill country; in Toronto since 2025",
+				},
+				{
+					label: "Path",
+					value: "Materials Science → Software Engineering → AI",
+				},
+				{
+					label: "Now",
+					value: "Looking for AI/ML and software engineering roles in Toronto",
+				},
+				{
+					label: "Off the clock",
+					value: "Hiking, reading, cinema and a planted aquarium",
+				},
+			],
 			paragraphs: [
 				"I'm a Sri Lankan, from the tropical heaven. 🇱🇰 Born and raised in the hill country, before moving to Toronto in 2025.",
 				"I grew up surrounded by computers and sci-fi movies, with an almost irresistible love for maths. So ending up in tech wasn't entirely surprising. 😄",
@@ -999,7 +1086,7 @@ export const SITE_CONTENT = {
 	},
 
 	footer: {
-		text: "still catching up with machines learning faster than me",
+		// text: "still catching up with machines learning faster than me",
 		links: [
 			{ label: "GitHub", href: "https://github.com/nashira26", icon: "github" },
 			{

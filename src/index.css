@@ -14,9 +14,9 @@
   --border: #E5DCBD;
   --text: #28282E;
   --text-muted: #5A5A61;
-  --accent: #1F8A82;
+  --accent: #2A67A5;
   --accent-fg: #FFFFFF;
-  --accent-soft: rgba(31, 138, 130, 0.12);
+  --accent-soft: rgba(42, 103, 165, 0.12);
 }
 
 :root[data-accent="teal"] {
@@ -46,9 +46,9 @@
   --border: #323239;
   --text: #D4D4D8;
   --text-muted: #A1A1A8;
-  --accent: #7FD8CF;
+  --accent: #6DB3F5;
   --accent-fg: #16161A;
-  --accent-soft: rgba(127, 216, 207, 0.14);
+  --accent-soft: rgba(109, 179, 245, 0.14);
 }
 
 .dark[data-accent="teal"] {
@@ -334,3 +334,37 @@ body {
   }
 }
 
+
+/* Project pop-up card: the clicked card turns away, then the big card turns in */
+@keyframes project-overlay-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes project-dialog-in {
+  from { opacity: 0; transform: rotateY(-75deg) scale(0.9); }
+  to { opacity: 1; transform: rotateY(0) scale(1); }
+}
+.project-overlay {
+  animation: project-overlay-in 200ms ease-out;
+}
+.project-dialog {
+  animation: project-dialog-in 300ms cubic-bezier(0.2, 0.8, 0.3, 1);
+  transform-origin: center;
+}
+@media (prefers-reduced-motion: reduce) {
+  .project-overlay,
+  .project-dialog {
+    animation: none;
+  }
+}
+
+/* "My path" fish: swims down the timeline at the tip of the filled line */
+@keyframes path-fish-bob {
+  0%, 100% { transform: translate(-50%, -50%) rotate(90deg) translateY(0); }
+  50% { transform: translate(-50%, -50%) rotate(90deg) translateY(-3px); }
+}
+.path-fish {
+  transform: translate(-50%, -50%) rotate(90deg);
+  animation: path-fish-bob 1.6s ease-in-out infinite;
+  transition: top 120ms linear;
+}

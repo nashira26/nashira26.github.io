@@ -74,7 +74,7 @@ export const ShelfCardList: React.FC<ShelfCardListProps> = ({
 	return (
 		<section
 			id={shelf.id}
-			className="scroll-mt-20 desk:scroll-mt-10 border-t border-[var(--border)] py-9">
+			className="scroll-mt-20 border-t border-[var(--border)] py-9">
 			{/* Heading row */}
 			<div
 				className={`flex items-center gap-3 ${
