@@ -31,7 +31,7 @@ const Thumb: React.FC<{ item: ShelfCardItem; tall?: boolean }> = ({
 					aria-hidden="true"
 					loading="lazy"
 					decoding="async"
-					className="w-full h-full object-cover"
+					className="w-full h-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.04] group-focus-visible:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100 motion-reduce:group-focus-visible:scale-100"
 				/>
 			</div>
 		);
@@ -47,7 +47,11 @@ const Thumb: React.FC<{ item: ShelfCardItem; tall?: boolean }> = ({
 				aria-hidden={tall ? undefined : true}
 				loading="lazy"
 				decoding="async"
-				className={`w-full h-full ${tall ? "object-contain" : "object-cover object-top"}`}
+				className={`w-full h-full ${
+					tall
+						? "object-contain"
+						: "object-cover object-top transition-transform duration-300 ease-out group-hover:scale-[1.04] group-focus-visible:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100 motion-reduce:group-focus-visible:scale-100"
+				}`}
 			/>
 		</div>
 	) : (
@@ -55,7 +59,14 @@ const Thumb: React.FC<{ item: ShelfCardItem; tall?: boolean }> = ({
 			className={`${
 				tall ? "h-[120px]" : "h-[118px]"
 			} rounded-[12px] bg-[color-mix(in_srgb,var(--accent)_14%,var(--bg))] flex items-center justify-center`}>
-			<PixelIcon name={item.icon} className={tall ? "w-12 h-12" : "w-10 h-10"} />
+			<PixelIcon
+				name={item.icon}
+				className={
+					tall
+						? "w-12 h-12"
+						: "w-10 h-10 transition-transform duration-300 ease-out group-hover:scale-[1.04] group-focus-visible:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100 motion-reduce:group-focus-visible:scale-100"
+				}
+			/>
 		</div>
 	);
 };
@@ -157,7 +168,7 @@ export const ProjectGrid: React.FC<ProjectGridProps> = ({
 
 			<div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
 				{shelf.items.map((item) => {
-					const tags = (item.cardTags ?? item.tags ?? []).slice(0, 3);
+					const tags = (item.cardTags ?? item.tags ?? []).slice(0, 5);
 					return (
 						<div key={item.id} className="[perspective:1000px]">
 							<button
@@ -169,13 +180,20 @@ export const ProjectGrid: React.FC<ProjectGridProps> = ({
 								className={`group w-full h-full text-left flex flex-col gap-2.5 rounded-[var(--radius-card)] border border-[var(--border)] bg-[var(--bg-alt)] p-3 shadow-[var(--shadow-card)] cursor-pointer transition-[transform,border-color] ease-in motion-reduce:transition-none hover:border-[var(--pop)] hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] scroll-mt-24 ${
 									flippingId === item.id ? "[transform:rotateY(90deg)]" : ""
 								}`}>
+								{item.rightLabel && (
+									<span className="self-start rounded-full bg-[var(--pop)] text-[var(--pop-fg)] px-2.5 py-1 text-[12.5px] font-semibold leading-none tracking-wide">
+										{item.rightLabel}
+									</span>
+								)}
 								<Thumb item={item} />
 								<span className="flex items-start justify-between gap-2">
 									<span className="font-medium text-[15px] leading-[1.3] text-[var(--text)] group-hover:text-[var(--accent)] transition-colors duration-150">
 										{item.title}
 									</span>
 									{item.accentBadge && (
-										<span className="shrink-0 text-[13px]" title={item.accentBadge}>
+										<span
+											className="shrink-0 text-[13px]"
+											title={item.accentBadge}>
 											{item.accentBadge.split(" ")[0]}
 										</span>
 									)}
@@ -228,8 +246,17 @@ export const ProjectGrid: React.FC<ProjectGridProps> = ({
 							onClick={close}
 							aria-label="Close project details"
 							className="absolute top-3.5 right-3.5 w-9 h-9 rounded-full flex items-center justify-center text-[var(--text-muted)] hover:text-[var(--text)] hover:bg-[var(--bg-alt)] border border-[var(--border)] bg-[var(--bg)] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]">
-							<svg viewBox="0 0 16 16" fill="none" aria-hidden="true" className="w-4 h-4">
-								<path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+							<svg
+								viewBox="0 0 16 16"
+								fill="none"
+								aria-hidden="true"
+								className="w-4 h-4">
+								<path
+									d="M4 4l8 8M12 4l-8 8"
+									stroke="currentColor"
+									strokeWidth="1.6"
+									strokeLinecap="round"
+								/>
 							</svg>
 						</button>
 
@@ -255,7 +282,10 @@ export const ProjectGrid: React.FC<ProjectGridProps> = ({
 							<Thumb item={openItem} tall />
 							{openItem.media?.caption && (
 								<p className="mt-1.5 text-[12.5px] text-[var(--text-muted)]">
-									{openItem.media.caption.replace(/\s*\(click to enlarge\)/i, "")}
+									{openItem.media.caption.replace(
+										/\s*\(click to enlarge\)/i,
+										""
+									)}
 								</p>
 							)}
 						</div>
@@ -294,22 +324,38 @@ export const ProjectGrid: React.FC<ProjectGridProps> = ({
 
 						<div className="mt-5 pt-4 border-t border-[var(--border)] flex flex-wrap gap-x-5 gap-y-2">
 							{openItem.href && (
-								<a href={openItem.href} target="_blank" rel="noopener noreferrer" className={linkClass}>
+								<a
+									href={openItem.href}
+									target="_blank"
+									rel="noopener noreferrer"
+									className={linkClass}>
 									{openItem.linkLabel ?? SITE_CONTENT.ui.githubLinkText}
 								</a>
 							)}
 							{openItem.demoHref && (
-								<a href={openItem.demoHref} target="_blank" rel="noopener noreferrer" className={linkClass}>
+								<a
+									href={openItem.demoHref}
+									target="_blank"
+									rel="noopener noreferrer"
+									className={linkClass}>
 									{openItem.demoLabel ?? openItem.demoHref}
 								</a>
 							)}
 							{openItem.paperHref && (
-								<a href={openItem.paperHref} target="_blank" rel="noopener noreferrer" className={linkClass}>
+								<a
+									href={openItem.paperHref}
+									target="_blank"
+									rel="noopener noreferrer"
+									className={linkClass}>
 									{openItem.paperLabel ?? "Read the paper (PDF) ↗"}
 								</a>
 							)}
 							{openItem.media && (
-								<a href={openItem.media.src} target="_blank" rel="noopener noreferrer" className={linkClass}>
+								<a
+									href={openItem.media.src}
+									target="_blank"
+									rel="noopener noreferrer"
+									className={linkClass}>
 									Open image full size ↗
 								</a>
 							)}

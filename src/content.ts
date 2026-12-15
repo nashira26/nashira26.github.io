@@ -382,17 +382,17 @@ export const SITE_CONTENT = {
 			items: [
 				{
 					id: "careq",
-					title: "CareQ",
+					title: "CareQ: AI powered Child-Care Waitlist Portal",
 					icon: "child-care",
 					rightLabel: "AI agent · hackathon",
 					accentBadge: "🥉 3rd place · Women in AI Canada Hackathon 2026",
 					summary:
-						"Ontario's child-care waitlists management portal for parents and centres, with an AI assistant that answers from centre handbooks.",
-					cardTags: ["RAG", "Gemini", "MongoDB Atlas"],
+						"Ontario's child-care waitlist management portal for parents and centres, with an AI assistant that answers from centre handbooks.",
+					cardTags: ["RAG", "Gemini", "MongoDB Atlas", "LangGraph"],
 					description:
-						"One portal for Ontario's fragmented child-care waitlists, built with Team Coalesce for the Women in AI Canada Hackathon 2026, where we placed 3rd. A full-stack app with separate parent and child-care-centre portals, session-based authentication and role-based data access across 1,102 licensed Ontario centres, with deterministic search ranking. A RAG pipeline over centre handbooks and the 283-page provincial licensing manual (heading-aware chunking, Gemini embeddings, MongoDB Atlas Vector Search) grounds answers in cited sources. A Gemini tool-calling agent combines document retrieval and application-data queries, with guardrails enforced in code: every quote is checked word for word against its source, and questions about waitlist positions or predictions are refused by a rule before reaching the model. An evaluation suite, a red-team check and about 200 unit tests measure it, and the document search is also available as a read-only MCP server for assistants like Claude Desktop.",
+						"One portal for Ontario's fragmented child-care waitlists, built with Team Coalesce for the Women in AI Canada Hackathon 2026, where we placed 3rd. A full-stack app with separate parent and child-care-centre portals, session-based authentication and role-based data access across 1,102 licensed Ontario centres, with deterministic search ranking. A RAG pipeline over centre handbooks and Ontario's child care licensing manual (heading-aware chunking, Gemini embeddings, MongoDB Atlas Vector Search) grounds answers in cited sources. A Gemini tool-calling agent combines document retrieval and application-data queries, with guardrails enforced in code: every quote is checked word for word against its source, prediction questions are refused by a rule before reaching the model, and waitlist positions come only from the centre's records. The Prepare with AI workflow runs as a LangGraph graph that pauses for the parent's approval before anything is submitted. An evaluation suite, a red-team check and 250+ tests measure it, and two read-only MCP servers let assistants like Claude Desktop search the documents and let maintainers check health, fallback trends and evaluation results.",
 					keyResult:
-						"Correct refusals 7/10 → 10/10 (3 runs) · red-team 6/10 → 8/10 safe · cited quotes 100% verbatim",
+						"Correct refusals 7/10 → 10/10 (3 runs) · red-team 6/10 → 8/10 safe",
 					tags: [
 						"TypeScript",
 						"React",
@@ -400,6 +400,7 @@ export const SITE_CONTENT = {
 						"MongoDB Atlas Vector Search",
 						"Gemini",
 						"RAG",
+						"LangGraph",
 						"MCP",
 						"Playwright",
 					],
@@ -419,16 +420,16 @@ export const SITE_CONTENT = {
 					rightLabel: "ML deployment",
 					summary:
 						"Predicting rare machine failures from sensor readings, served as a monitored prediction API.",
-					cardTags: ["LightGBM", "FastAPI", "PostgreSQL"],
+					cardTags: ["LightGBM", "FastAPI", "PostgreSQL", "Docker", "GCP"],
 					description:
-						"Can sensor readings flag a machine failure before it happens? An end-to-end ML deployment project on AI4I 2020, a public synthetic benchmark of 10,000 milling-machine readings in which only 3.4% are failures. I compared logistic regression, XGBoost and LightGBM with class weights in cross-validation, tracked the runs in MLflow, and kept the failure-type columns out of the inputs, because they give away the answer. The decision threshold favours recall, since a missed failure costs more than a false alarm. A FastAPI service validates each reading, flags inputs outside the training range, and logs every prediction to PostgreSQL for SQL monitoring queries, with pytest, Docker and GitHub Actions CI. The model catches nearly all heat, power and overstrain failures but only 2 of 10 tool-wear failures: those happen at a random point between 200 and 240 minutes of wear, so a single reading can't time them.",
+						"Can sensor readings flag a machine failure before it happens? A failure classifier on AI4I 2020, a public synthetic benchmark of 10,000 milling-machine readings in which only 3.4% are failures. I compared logistic regression, XGBoost and LightGBM in cross-validation tracked in MLflow, kept the failure-type columns out of the inputs because they give away the answer, and set the decision threshold to favour recall, since a missed failure costs more than a false alarm. A FastAPI service validates each reading, flags inputs outside the training range, and logs every prediction to PostgreSQL through a batched writer for SQL monitoring of latency and drift. It runs on Google Cloud Run with its database credentials in Secret Manager, with pytest and GitHub Actions CI. The model catches nearly all heat, power and overstrain failures but only 2 of 10 tool-wear failures: those happen at a random point between 200 and 240 minutes of wear, so a single reading can't time them.",
 					media: {
 						src: "/assets/PredMaint.png",
 						alt: "Illustration of a CNC milling machine with a sensor on its spindle sending a wireless signal to a flashing orange alert light",
 					},
 					note: "PR-AUC measures how well failures are ranked above normal readings. The dashed line is the score for always predicting 'no failure': 0.034, the failure rate.",
 					keyResult:
-						"Test PR-AUC 0.904 (baseline 0.034) · 57 of 68 failures caught · 5 false alarms in 2,000 readings",
+						"Test PR-AUC 0.904 (baseline 0.034) · 57 of 68 failures caught · 5 false alarms in 2,000 readings · 86 ms p95 on Cloud Run",
 					chart: {
 						title: "Cross-validated PR-AUC (5-fold)",
 						ariaLabel:
@@ -442,7 +443,7 @@ export const SITE_CONTENT = {
 								displayValue: "0.459",
 								muted: true,
 							},
-							{ label: "XGBoost", value: 0.862, displayValue: "0.862" },
+							{ label: "XGBoost", value: 0.865, displayValue: "0.865" },
 							{ label: "LightGBM", value: 0.862, displayValue: "0.862" },
 						],
 					},
@@ -455,13 +456,16 @@ export const SITE_CONTENT = {
 						"FastAPI",
 						"PostgreSQL",
 						"Docker",
+						"GCP",
 						"GitHub Actions",
 					],
-					href: "https://github.com/nashira26/Predictive-Maintenance",
+					href: "https://github.com/nashira26/predictive-maintenance",
+					demoHref:
+						"https://pm-api-285367623589.northamerica-northeast2.run.app/docs",
 				},
 				{
 					id: "llm-judge-uncertainty",
-					title: "LLM-as-a-Judge Uncertainty",
+					title: "MEng thesis: LLM-as-a-Judge Uncertainty Quantification",
 					icon: "magnifying-glass",
 					rightLabel: "research",
 					summary:
@@ -480,7 +484,7 @@ export const SITE_CONTENT = {
 					chart: {
 						title: "AUROC on ToxicChat (best method per family)",
 						ariaLabel:
-							"Horizontal bar chart of AUROC on ToxicChat: lexical 0.895, NLI 0.817, ACSE 0.513, compared with a coin-flip baseline at 0.5",
+							"Horizontal bar chart of cross-validated PR-AUC: logistic regression 0.459, XGBoost 0.865, LightGBM 0.862, compared with an always-no-failure baseline at 0.034",
 						baselineValue: 0.5,
 						baselineLabel: "coin flip",
 						bars: [
@@ -566,7 +570,7 @@ export const SITE_CONTENT = {
 						"Fine-tuning",
 						"NLP",
 					],
-					href: "https://github.com/nashira26/Emotion-Conditioned-Dialogue",
+					href: "https://github.com/nashira26/Emotion-Conditioned-Conversational-Language-Modeling",
 					paperHref: "/assets/EmoCon.pdf",
 					paperLabel: "Read the report (PDF) ↗",
 				},
@@ -633,7 +637,7 @@ export const SITE_CONTENT = {
 						alt: "Pipeline diagram: three cardiovascular disease datasets (CVD, Framingham, Heart Failure) are preprocessed and standardised, then Stage 1 fits Gaussian Naive Bayes to get class probabilities, Stage 2 adds those probabilities to the original features, and Stage 3 trains an MLP classifier on the augmented features.",
 						caption: "How the hybrid model works (click to enlarge)",
 					},
-					tags: ["Python", "scikit-learn", "TensorFlow", "Group project"],
+					tags: ["Python", "scikit-learn", "TensorFlow"],
 					href: "https://github.com/nashira26/Hybrid-Naive-Bayes-MLP-for-Cardiovascular-Disease-Prediction",
 					paperHref: "/assets/hybrid.pdf",
 					paperLabel: "Read the report (PDF) ↗",
@@ -681,7 +685,8 @@ export const SITE_CONTENT = {
 					media: {
 						src: "/assets/Datacentre.png",
 						alt: "Diagram of a cloud data centre architecture and how failures depend on each other: an orchestration and management layer sits over applications and services and the storage layers, which depend on the compute layer (servers, hypervisors, VMs, containers); compute, storage and network all depend on the power delivery system (UPS, batteries, generators, PDUs) and the cooling system (chillers, CRAC/CRAH, pumps, cooling towers). A side note links FTA and RBD as the two modelling methods.",
-						caption: "Data centre layers and failure dependencies (click to enlarge)",
+						caption:
+							"Data centre layers and failure dependencies (click to enlarge)",
 					},
 					tags: [
 						"Reliability engineering",
@@ -705,16 +710,10 @@ export const SITE_CONTENT = {
 			lastUpdated: "December 2026",
 			items: [
 				{
-					title: "Predictive maintenance on Cloud Run",
-					description:
-						"Deploying the trained failure-prediction API to Google Cloud Run and measuring its latency and error rate.",
-					status: "In progress",
-				},
-				{
 					title: "Fine-tuned LLM judge",
 					description:
 						"Fine-tuning a small open model with QLoRA as a toxicity judge, and comparing its accuracy and calibration with the base model.",
-					status: "Planned",
+					status: "In progress",
 				},
 			],
 		} satisfies CurrentWorkSection,
@@ -732,7 +731,7 @@ export const SITE_CONTENT = {
 					icon: "shelf-research",
 					logo: "/logos/trustworthy-ai-lab.png",
 					summary:
-						"Research on Uncertainty quantification of LLM-as-a-Judege toxicity detection, supervised by Dr. Reza Samavi.",
+						"Research on Uncertainty quantification of LLM-as-a-Judge toxicity detection, supervised by Dr. Reza Samavi.",
 					start: "2026-03",
 					end: "2026-08",
 					affiliation: {
@@ -766,7 +765,6 @@ export const SITE_CONTENT = {
 						"Node.js",
 						"TypeScript",
 						"MongoDB",
-						"NestJS",
 						"React",
 						"Next.js",
 						"Auth0",
@@ -873,7 +871,7 @@ export const SITE_CONTENT = {
 					summary:
 						"Machine learning, deep learning and secure ML, with research in trustworthy AI.",
 					start: "2025-09",
-					end: "2026-09",
+					end: "2026-08",
 					keyResult: "GPA: 4.17 / 4.33",
 					labeledTags: {
 						label: "Relevant coursework:",
@@ -933,7 +931,7 @@ export const SITE_CONTENT = {
 			// description: "What I reach for. Pick a tool to see where I used it.",
 			// Where tools were used when no project or job tag names them (ids of projects or jobs):
 			alsoUsedIn: {
-				JavaScript: ["swe-encyte", "grade-book"],
+				JavaScript: ["swe-encyte"],
 				SQL: ["predictive-maintenance"],
 				NumPy: ["predictive-maintenance"],
 				pandas: ["predictive-maintenance"],
@@ -961,7 +959,9 @@ export const SITE_CONTENT = {
 				Redux: ["swe-encyte"],
 				Git: ["swe-encyte", "careq", "predictive-maintenance"],
 				Figma: ["swe-encyte"],
-				Render: ["careq"],
+				Render: ["careq", "predictive-maintenance"],
+				SHAP: ["predictive-maintenance"],
+				pytest: ["predictive-maintenance"],
 			} as Record<string, string[]>,
 			groups: [
 				{
@@ -974,6 +974,7 @@ export const SITE_CONTENT = {
 						"XGBoost",
 						"LightGBM",
 						"MLflow",
+						"SHAP",
 						"NumPy",
 						"pandas",
 						"NLP",
@@ -999,6 +1000,7 @@ export const SITE_CONTENT = {
 						"embeddings",
 						"vector search (MongoDB Atlas)",
 						"LLM agents & function calling",
+						"LangGraph",
 						"Model Context Protocol (MCP)",
 						"prompt engineering",
 						"Gemini API",
@@ -1037,6 +1039,7 @@ export const SITE_CONTENT = {
 						"GCP",
 						"Playwright",
 						"GitHub Actions",
+						"pytest",
 						"Figma",
 						"Render",
 					],
