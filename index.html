@@ -19,8 +19,8 @@
       (function () {
         try {
           var savedTheme = localStorage.getItem('nashira-theme');
-          // New visitors always start in light; only a saved toggle choice changes that.
-          var isDark = savedTheme === 'dark';
+          // New visitors start in dark; only a saved "light" toggle choice changes that.
+          var isDark = savedTheme !== 'light';
           if (isDark) {
             document.documentElement.classList.add('dark');
           } else {

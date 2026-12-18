@@ -9,50 +9,51 @@
 }
 
 :root {
-  /* Palette: misty blue-grey with sage and a warm clay highlight */
-  --surface: #F5F7F6;
-  --primary: #7799AD;
-  --secondary: #A2B5AA;
-  --tint: #C1D5CE;
-  --highlight: #DDA18C;
+  /* Palette: Graphite + signal cyan. Near-neutral graphite greys, a teal-cyan
+     accent and a mint highlight. */
+  --surface: #F8FAFA;
+  --primary: #3CA9B5;
+  --secondary: #8FBFB3;
+  --tint: #C5DCD8;
+  --highlight: #E3A15C;
 
-  --bg: #E9EEF0;
-  --bg-alt: #DCE5E4;
-  --border: #CDD8DA;
-  --text: #263640;
-  --text-muted: #657780;
-  /* Primary deepened so links and accent text stay readable on the light background */
-  --accent: #456A80;
+  --bg: #F2F4F4;
+  --bg-alt: #E3E8E9;
+  --border: #CDD5D7;
+  --text: #151B1F;
+  --text-muted: #4D5A61;
+  /* Deep teal so links and accent text stay readable on the light background */
+  --accent: #0A6F7A;
   --accent-fg: #FFFFFF;
-  --accent-soft: rgba(119, 153, 173, 0.18);
+  --accent-soft: rgba(10, 111, 122, 0.12);
 
-  /* Accent hierarchy: steel blue for interactions (accent), sage for secondary
-     highlights such as tags, coral for occasional emphasis such as awards */
-  --secondary-text: #4D6457;
-  --secondary-soft: rgba(162, 181, 170, 0.28);
-  --highlight-text: #9A553D;
-  --highlight-soft: rgba(221, 161, 140, 0.24);
+  /* Accent hierarchy: teal-cyan for interactions (accent), mint-grey for
+     secondary highlights such as tags, amber for occasional emphasis such as awards */
+  --secondary-text: #2C5A50;
+  --secondary-soft: rgba(143, 191, 179, 0.3);
+  --highlight-text: #87501A;
+  --highlight-soft: rgba(227, 161, 92, 0.22);
 
-  /* Pop: a warm taupe used sparingly (main button, active nav, live markers).
-     Previous try: marigold #F2B33D.
-     Always a fill behind dark text, never text on a light background.
-     To try without it, set --pop: var(--accent) and --pop-fg: var(--accent-fg). */
-  --pop: #B39C88;
-  --pop-fg: #263640;
+  /* Pop: signal mint, used sparingly (main button, active nav, live markers).
+     Always a fill behind dark text, never text on a light background. */
+  --pop: #5ED9B8;
+  --pop-fg: #0F1A17;
   --pop-soft: color-mix(in srgb, var(--pop) 28%, transparent);
 
   /* Section treatments */
-  --section-light: #E9EEF0;
-  --section-soft: #DCE5E4;
-  --section-dark: #263640;
-  --section-dark-alt: #314650;
-  --project-border: rgba(193, 213, 206, 0.22);
+  --section-light: #F2F4F4;
+  --section-soft: #E3E8E9;
+  --section-dark: #111518;
+  --section-dark-alt: #1B2226;
+  --project-border: rgba(150, 190, 195, 0.2);
 
   --radius-card: 20px;
   --radius-panel: 28px;
-  --shadow-card: 0 16px 40px rgba(38, 54, 64, 0.10);
+  --shadow-card: 0 16px 40px rgba(21, 27, 31, 0.1);
 }
 
+/* Alternative accents for the unused accent picker. The site's own accent
+   (data-accent="blue") is the base palette's --accent, so it has no rule here. */
 :root[data-accent="teal"] {
   --accent: #1F8A82;
   --accent-soft: rgba(31, 138, 130, 0.12);
@@ -65,42 +66,38 @@
   --accent: #4E7A3A;
   --accent-soft: rgba(78, 122, 58, 0.12);
 }
-:root[data-accent="blue"] {
-  --accent: #456A80;
-  --accent-soft: rgba(119, 153, 173, 0.18);
-}
 :root[data-accent="goldfish"] {
   --accent: #B26A34;
   --accent-soft: rgba(178, 106, 52, 0.12);
 }
 
 .dark {
-  --surface: #314650;
-  --primary: #91B1C2;
-  --secondary: #A2B5AA;
-  --tint: #C1D5CE;
-  --highlight: #E5A58F;
+  --surface: #1B2226;
+  --primary: #3CC8D6;
+  --secondary: #8FBFB3;
+  --tint: #C5DCD8;
+  --highlight: #EDB37A;
 
-  --bg: #263640;
-  --bg-alt: #354B57;
-  --border: #50636C;
-  --text: #F1F4F3;
-  --text-muted: #B5C4C8;
-  --accent: #91B1C2;
-  --accent-fg: #263640;
-  --accent-soft: rgba(145, 177, 194, 0.16);
+  --bg: #14191C;
+  --bg-alt: #1E262A;
+  --border: #2F3A3F;
+  --text: #E4EAEC;
+  --text-muted: #93A3AA;
+  --accent: #3CC8D6;
+  --accent-fg: #0F1A1C;
+  --accent-soft: rgba(60, 200, 214, 0.15);
 
-  --secondary-text: #B8CCC0;
-  --secondary-soft: rgba(162, 181, 170, 0.18);
-  --highlight-text: #E5A58F;
-  --highlight-soft: rgba(229, 165, 143, 0.16);
+  --secondary-text: #A6D3C7;
+  --secondary-soft: rgba(143, 191, 179, 0.18);
+  --highlight-text: #EDB37A;
+  --highlight-soft: rgba(237, 179, 122, 0.16);
 
-  --section-light: #263640;
-  --section-soft: #2D404B;
-  --section-dark: #1C2830;
-  --section-dark-alt: #263640;
+  --section-light: #14191C;
+  --section-soft: #181E22;
+  --section-dark: #0C1012;
+  --section-dark-alt: #14191C;
 
-  --shadow-card: 0 16px 40px rgba(0, 0, 0, 0.28);
+  --shadow-card: 0 16px 40px rgba(0, 0, 0, 0.4);
 }
 
 .dark[data-accent="teal"] {
@@ -114,10 +111,6 @@
 .dark[data-accent="kelp"] {
   --accent: #A6D48C;
   --accent-soft: rgba(166, 212, 140, 0.14);
-}
-.dark[data-accent="blue"] {
-  --accent: #91B1C2;
-  --accent-soft: rgba(145, 177, 194, 0.16);
 }
 .dark[data-accent="goldfish"] {
   --accent: #FEDE91;
@@ -151,16 +144,15 @@ body {
 @keyframes availability-pulse {
   0%, 100% {
     opacity: 1;
-    transform: scale(1);
   }
   50% {
-    opacity: 0.35;
-    transform: scale(0.85);
+    opacity: 0.4;
   }
 }
 
+/* Opacity only and slow, so it reads as a quiet "live" signal */
 .availability-dot {
-  animation: availability-pulse 2.2s ease-in-out infinite;
+  animation: availability-pulse 3s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -169,21 +161,13 @@ body {
   }
 }
 
-/* Project pop-up card: the clicked card turns away, then the big card turns in */
+/* Pop-up backdrop fade (contact dialog; the project dialog animates in ProjectGrid) */
 @keyframes project-overlay-in {
   from { opacity: 0; }
   to { opacity: 1; }
 }
-@keyframes project-dialog-in {
-  from { opacity: 0; transform: rotateY(-75deg) scale(0.9); }
-  to { opacity: 1; transform: rotateY(0) scale(1); }
-}
 .project-overlay {
   animation: project-overlay-in 200ms ease-out;
-}
-.project-dialog {
-  animation: project-dialog-in 300ms cubic-bezier(0.2, 0.8, 0.3, 1);
-  transform-origin: center;
 }
 @keyframes contact-dialog-in {
   from { opacity: 0; transform: translateY(12px) scale(0.97); }
@@ -194,7 +178,6 @@ body {
 }
 @media (prefers-reduced-motion: reduce) {
   .project-overlay,
-  .project-dialog,
   .contact-dialog {
     animation: none;
   }
@@ -257,18 +240,18 @@ body {
   --bg: var(--section-dark);
   --bg-alt: var(--section-dark-alt);
   --border: var(--project-border);
-  --text: #F1F4F3;
-  --text-muted: #B5C4C8;
-  --accent: #91B1C2;
-  --accent-fg: #263640;
-  --accent-soft: rgba(145, 177, 194, 0.16);
-  --secondary-text: #B8CCC0;
-  --secondary-soft: rgba(162, 181, 170, 0.18);
-  --highlight-text: #E5A58F;
-  --highlight-soft: rgba(229, 165, 143, 0.16);
+  --text: #E4EAEC;
+  --text-muted: #93A3AA;
+  --accent: #3CC8D6;
+  --accent-fg: #0F1A1C;
+  --accent-soft: rgba(60, 200, 214, 0.15);
+  --secondary-text: #A6D3C7;
+  --secondary-soft: rgba(143, 191, 179, 0.18);
+  --highlight-text: #EDB37A;
+  --highlight-soft: rgba(237, 179, 122, 0.16);
 }
 
-/* Taupe highlighter stroke behind the name in the intro */
+/* Mint highlighter stroke behind the name in the intro */
 .name-highlight {
   background-image: linear-gradient(transparent 62%, var(--pop-soft) 62%, var(--pop-soft) 92%, transparent 92%);
   padding: 0 0.08em;
@@ -277,13 +260,268 @@ body {
   -webkit-box-decoration-break: clone;
 }
 
-/* Taupe scrollbar */
+/* Mint scrollbar */
 html {
   scrollbar-color: var(--pop) transparent;
 }
 
-/* Taupe touch: selected text */
+/* Mint touch: selected text */
 ::selection {
   background: color-mix(in srgb, var(--pop) 55%, transparent);
   color: var(--text);
+}
+
+/* Theme switch: for a moment after toggling, colours ease across instead of snapping.
+   Added and removed by App; never applied with prefers-reduced-motion. */
+.theme-transition,
+.theme-transition *,
+.theme-transition *::before,
+.theme-transition *::after {
+  transition-property: background-color, border-color, color, fill, stroke, box-shadow !important;
+  transition-duration: 250ms !important;
+  transition-timing-function: ease-out !important;
+}
+
+/* Ambient background (see AmbientBackground.tsx), used behind the hero and the
+   projects section: translucent planes of light, and thin contour arcs in two
+   corners with travelling signal dots. Everything sits
+   behind the section content, ignores the pointer, and keeps clear of the
+   hero's centred text. */
+.ambient-band {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.ambient {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.ambient-layer {
+  position: absolute;
+  inset: 0;
+}
+
+/* Wandering. Sideways, up-down and a slight turn are three separate
+   back-and-forth animations with unrelated durations, so each element traces a
+   smooth path that never quite repeats and never visibly stops. Each element
+   sets its range with --dx / --dy / --dr, its resting angle with --base-r, and
+   its own durations and start offsets, so no two move together. (Browsers
+   without @property support show the shapes still.) */
+@property --drift-x { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --drift-y { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --drift-r { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+
+.ambient-drift {
+  --dx: 60px;
+  --dy: 40px;
+  --dr: 5deg;
+  --base-r: 0deg;
+  transform: translate(var(--drift-x), var(--drift-y)) rotate(calc(var(--base-r) + var(--drift-r)));
+  will-change: transform;
+  animation-name: ambient-drift-x, ambient-drift-y, ambient-drift-r;
+  animation-duration: 14s, 19s, 23s;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+}
+@keyframes ambient-drift-x {
+  from { --drift-x: calc(var(--dx) * -1); }
+  to   { --drift-x: var(--dx); }
+}
+@keyframes ambient-drift-y {
+  from { --drift-y: calc(var(--dy) * -1); }
+  to   { --drift-y: var(--dy); }
+}
+@keyframes ambient-drift-r {
+  from { --drift-r: calc(var(--dr) * -1); }
+  to   { --drift-r: var(--dr); }
+}
+
+/* Pointer lean: the band carries --px / --py (-1 to 1, set by the component).
+   Forms lean toward the pointer, lines away from it, so they read at different
+   depths. Uses the separate `translate` property, so it adds to the drift. */
+.ambient-layer--forms > * {
+  translate: calc(var(--px, 0) * 22px) calc(var(--py, 0) * 16px);
+  transition: translate 1.1s cubic-bezier(0.25, 1, 0.5, 1);
+}
+.ambient-layer--lines > * {
+  translate: calc(var(--px, 0) * -34px) calc(var(--py, 0) * -24px);
+  transition: translate 1.1s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* 1. Translucent forms: long, angled ellipses with a soft core, so they read as
+   planes of light rather than blobs. Opacity sets their strength. */
+.ambient-form {
+  position: absolute;
+  display: block;
+  border-radius: 50%;
+  --dx: 110px;
+  --dy: 70px;
+  --dr: 10deg;
+}
+.ambient-form--sage {
+  width: clamp(420px, 58vw, 820px);
+  aspect-ratio: 2.6;
+  top: -6%;
+  left: -18%;
+  background: radial-gradient(closest-side, var(--secondary) 0%, var(--secondary) 35%, transparent 100%);
+  opacity: 0.2;
+  --base-r: -12deg;
+  animation-duration: 15s, 21s, 27s;
+  animation-delay: -4s, -13s, -9s;
+}
+.ambient-form--mist {
+  width: clamp(380px, 52vw, 740px);
+  aspect-ratio: 2.4;
+  top: 30%;
+  right: -20%;
+  background: radial-gradient(closest-side, var(--primary) 0%, var(--primary) 35%, transparent 100%);
+  opacity: 0.16;
+  --base-r: 16deg;
+  animation-duration: 13s, 18s, 25s;
+  animation-delay: -9s, -5s, -17s;
+}
+.ambient-form--sand {
+  width: clamp(360px, 46vw, 660px);
+  aspect-ratio: 2.8;
+  bottom: -4%;
+  left: -10%;
+  background: radial-gradient(closest-side, var(--pop) 0%, var(--pop) 35%, transparent 100%);
+  opacity: 0.18;
+  --base-r: 10deg;
+  animation-duration: 17s, 14s, 29s;
+  animation-delay: -11s, -7s, -3s;
+}
+.dark .ambient-form--sage { opacity: 0.12; }
+.dark .ambient-form--mist { opacity: 0.15; }
+.dark .ambient-form--sand { opacity: 0.11; }
+
+/* 2. Contour lines: 1px elliptical arcs anchored to two corners. The whole set
+   wanders (ambient-drift), while the rings turn and breathe about their corner.
+   Sizes are capped so the arcs stay clear of the hero text. */
+.ambient-contours {
+  position: absolute;
+  display: block;
+  width: clamp(280px, 34vw, 500px);
+  height: auto;
+  aspect-ratio: 1;
+  overflow: hidden;
+  --dx: 46px;
+  --dy: 34px;
+  --dr: 0deg;
+}
+.ambient-contours--top-right {
+  top: 0;
+  right: 0;
+  color: var(--primary);
+  animation-duration: 16s, 12s, 23s;
+  animation-delay: -5s, -9s, 0s;
+}
+.ambient-contours--bottom-left {
+  bottom: 0;
+  left: 0;
+  color: var(--secondary-text);
+  animation-duration: 13s, 18s, 23s;
+  animation-delay: -10s, -2s, 0s;
+}
+.ambient-contours--top-right .ambient-contours__rings { opacity: 0.55; }
+.ambient-contours--bottom-left .ambient-contours__rings { opacity: 0.4; }
+.dark .ambient-contours--top-right .ambient-contours__rings,
+.band-dark .ambient-contours--top-right .ambient-contours__rings { opacity: 0.4; }
+.dark .ambient-contours--bottom-left,
+.band-dark .ambient-contours--bottom-left { color: var(--secondary); }
+.dark .ambient-contours--bottom-left .ambient-contours__rings,
+.band-dark .ambient-contours--bottom-left .ambient-contours__rings { opacity: 0.35; }
+
+.ambient-contours__set {
+  transform-box: view-box;
+  will-change: transform;
+  animation: 14s ease-in-out infinite alternate;
+}
+.ambient-contours--top-right .ambient-contours__set {
+  transform-origin: 100% 0%;
+  animation-name: ambient-contours-tr;
+}
+.ambient-contours--bottom-left .ambient-contours__set {
+  transform-origin: 0% 100%;
+  animation-name: ambient-contours-bl;
+  animation-duration: 17s;
+  animation-delay: -6s;
+}
+@keyframes ambient-contours-tr {
+  from { transform: rotate(6deg) scale(0.94); }
+  to   { transform: rotate(-12deg) scale(1.08); }
+}
+@keyframes ambient-contours-bl {
+  from { transform: rotate(-6deg) scale(0.94); }
+  to   { transform: rotate(10deg) scale(1.06); }
+}
+
+/* Signal dots: travel around some of the rings (SVG animateMotion), visible
+   while they pass through the corner's quarter */
+.ambient-signal__core { r: 0.75px; fill: var(--accent); }
+.ambient-signal__halo { r: 2.2px; fill: var(--accent); opacity: 0.2; }
+
+/* Projects variant: no sage form (the cards fill the middle); the other forms
+   sit in the side gutters and the lines frame the corners */
+.ambient--projects .ambient-form--sage { display: none; }
+.ambient--projects .ambient-form--mist { top: 4%; right: -24%; opacity: 0.14; }
+.ambient--projects .ambient-form--sand { bottom: 2%; left: -22%; opacity: 0.1; }
+
+/* Narrow screens: the text spans the full width, so the forms shrink and sit
+   fainter, the contours tuck into the corners, and everything wanders less */
+@media (max-width: 639px) {
+  .ambient-form { --dx: 40px; --dy: 30px; }
+  .ambient-contours { --dx: 18px; --dy: 14px; width: 170px; }
+  .ambient-form--sage { width: 360px; top: -4%; left: -40%; opacity: 0.16; }
+  .ambient-form--mist { width: 320px; top: auto; bottom: 14%; right: -45%; opacity: 0.13; }
+  .ambient-form--sand { width: 300px; bottom: -3%; left: -35%; opacity: 0.14; }
+  .dark .ambient-form--sage { opacity: 0.1; }
+  .dark .ambient-form--mist { opacity: 0.12; }
+  .dark .ambient-form--sand { opacity: 0.09; }
+  .ambient-signal__core { r: 1.6px; }
+  .ambient-signal__halo { r: 4px; }
+}
+
+/* Reduced motion: everything holds still as a static, subtle background */
+@media (prefers-reduced-motion: reduce) {
+  .ambient-drift,
+  .ambient-contours__set {
+    animation: none;
+  }
+  .ambient-layer > * {
+    transition: none;
+  }
+}
+
+/* Mouse dot trail (see PointerTrail.tsx): closely spaced dots that chase the
+   pointer along its recent path, behind each section's content, tinted from the
+   section's muted text colour so they contrast softly with its background. Bands that hold a trail but no
+   ambient background use .trail-band. */
+.trail-band {
+  position: relative;
+  isolation: isolate;
+}
+.pointer-trail {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.pointer-trail__dot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 4px;
+  margin: -2px 0 0 -2px;
+  border-radius: 50%;
+  /* A soft tint of the section's muted text colour: still darker than light
+     backgrounds and lighter than dark ones, but gentle */
+  background: color-mix(in srgb, var(--text-muted) 60%, transparent);
+  opacity: 0;
+  will-change: transform, opacity;
 }

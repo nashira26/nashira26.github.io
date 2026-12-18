@@ -3,6 +3,7 @@ import {
 	ExpandableShelf,
 	formatDateRange,
 	InternalActionLink,
+	ShelfCardItem,
 	SITE_CONTENT,
 } from "../content";
 import { PixelIcon } from "./PixelIcons";
@@ -27,6 +28,8 @@ interface ShelfCardListProps {
 	onOpenItemChange?: (id: string | null) => void;
 	onInternalNavigate?: (action: InternalActionLink) => void;
 	hideItemIcons?: boolean;
+	/** Draws each item's icon in place of its pixel icon (e.g. line icons). */
+	itemIcon?: (item: ShelfCardItem) => React.ReactNode;
 	/** Show every item's panel with no toggle or chevron. */
 	alwaysOpen?: boolean;
 	/** Small muted line under the heading, e.g. "Updated November 2026". */
@@ -40,6 +43,7 @@ export const ShelfCardList: React.FC<ShelfCardListProps> = ({
 	onOpenItemChange,
 	onInternalNavigate,
 	hideItemIcons = false,
+	itemIcon,
 	alwaysOpen = false,
 	updatedLabel,
 	children,
@@ -159,12 +163,15 @@ export const ShelfCardList: React.FC<ShelfCardListProps> = ({
 										{item.logo ? (
 											<OrgLogo src={item.logo} />
 										) : (
-											!hideItemIcons && (
+											!hideItemIcons &&
+											(itemIcon ? (
+												itemIcon(item)
+											) : (
 												<PixelIcon
 													name={item.icon}
 													className="w-[25px] h-[25px] shrink-0"
 												/>
-											)
+											))
 										)}
 										<span
 											className={`min-w-0 font-medium transition-colors duration-150 ${

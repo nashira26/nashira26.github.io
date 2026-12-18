@@ -134,6 +134,8 @@ export interface ShelfCardItem {
 	};
 	/** Image in /public shown only on the project card, in place of media; the pop-up still shows media. */
 	cardImage?: string;
+	/** Short muted video in /public that loops on the project card while it is on screen; the pop-up still shows media. */
+	cardVideo?: string;
 }
 
 export type CurrentWorkStatus = "In progress" | "Up next" | "Planned";
@@ -161,6 +163,10 @@ export interface ExpandableShelf {
 	description?: string;
 	columns?: 1 | 2;
 	items: ShelfCardItem[];
+	/** Secondary items, shown in a collapsed group under the main ones (project grid only). */
+	moreItems?: ShelfCardItem[];
+	/** Label for the collapsed group's toggle, e.g. "More projects". */
+	moreLabel?: string;
 	footerLink?: {
 		label: string;
 		href: string;
@@ -314,12 +320,6 @@ export const SITE_CONTENT = {
 			external: true,
 		},
 		{
-			label: "Instagram",
-			href: "https://www.instagram.com/_naashira_/",
-			icon: "instagram",
-			external: true,
-		},
-		{
 			label: "Email",
 			href: "mailto:fathimanashira@gmail.com",
 			icon: "email",
@@ -356,11 +356,19 @@ export const SITE_CONTENT = {
 		name: "Nashira",
 		location: "Toronto, Canada",
 
-		tagline: "Building intelligent systems, one thoughtful solution at a time.",
-
-		intro:
-			"Software Engineer with 2+ years of experience building production applications. MEng in Artificial Intelligence graduate from Toronto Metropolitan University, exploring applied AI, LLMs, and trustworthy systems.",
-
+		// The two headline credentials under the name: a short title and one
+		// supporting line each
+		credentials: [
+			{
+				title: "Software Engineer",
+				detail: "2+ years of production experience",
+			},
+			{
+				title: "MEng in AI",
+				detail:
+					"Electrical & Computer Engineering, Toronto Metropolitan University",
+			},
+		],
 		availability: "Open to AI/ML & Software Engineering opportunities",
 
 		primaryCta: {
@@ -384,13 +392,13 @@ export const SITE_CONTENT = {
 					id: "careq",
 					title: "CareQ: AI powered Child-Care Waitlist Portal",
 					icon: "child-care",
-					rightLabel: "AI agent · hackathon",
+					rightLabel: "RAG · AI agent · hackathon",
 					accentBadge: "🥉 3rd place · Women in AI Canada Hackathon 2026",
 					summary:
 						"Ontario's child-care waitlist management portal for parents and centres, with an AI assistant that answers from centre handbooks.",
 					cardTags: ["RAG", "Gemini", "MongoDB Atlas", "LangGraph"],
 					description:
-						"One portal for Ontario's fragmented child-care waitlists, built with Team Coalesce for the Women in AI Canada Hackathon 2026, where we placed 3rd. A full-stack app with separate parent and child-care-centre portals, session-based authentication and role-based data access across 1,102 licensed Ontario centres, with deterministic search ranking. A RAG pipeline over centre handbooks and Ontario's child care licensing manual (heading-aware chunking, Gemini embeddings, MongoDB Atlas Vector Search) grounds answers in cited sources. A Gemini tool-calling agent combines document retrieval and application-data queries, with guardrails enforced in code: every quote is checked word for word against its source, prediction questions are refused by a rule before reaching the model, and waitlist positions come only from the centre's records. The Prepare with AI workflow runs as a LangGraph graph that pauses for the parent's approval before anything is submitted. An evaluation suite, a red-team check and 250+ tests measure it, and two read-only MCP servers let assistants like Claude Desktop search the documents and let maintainers check health, fallback trends and evaluation results.",
+						"One portal for Ontario's fragmented child-care waitlists, built with Team Coalesce for the Women in AI Canada Hackathon 2026, where we placed 3rd. A full-stack app with separate parent and child-care-centre portals, session-based authentication and role-based data access across 1,102 licensed Ontario centres, with deterministic search ranking. A RAG pipeline over centre handbooks and Ontario's child care licensing manual (heading-aware chunking, Gemini embeddings, MongoDB Atlas Vector Search) grounds answers in cited sources. A hand-built Gemini tool-calling agent loop combines document retrieval and application-data queries, with guardrails enforced in code: every quote is checked word for word against its source, prediction questions are refused by a rule before reaching the model, and waitlist positions come only from the centre's records. The Prepare with AI workflow runs as a LangGraph graph that pauses for the parent's approval before anything is submitted. An evaluation suite, a red-team check and 250+ tests measure it, and two read-only, local MCP servers let assistants like Claude Desktop search the documents and let maintainers check health, fallback trends and evaluation results.",
 					keyResult:
 						"Correct refusals 7/10 → 10/10 (3 runs) · red-team 6/10 → 8/10 safe",
 					tags: [
@@ -408,10 +416,57 @@ export const SITE_CONTENT = {
 					linkLabel: "View on GitHub ↗",
 					demoHref: "https://careq-gfe9.onrender.com/",
 					demoLabel: "Try the live demo ↗",
+					cardVideo: "/assets/Screen%20Recording%202026-11-12%20075952.mp4",
 					media: {
 						src: "/assets/careq.png",
 						alt: "CareQ landing page: 'Child-care applications and waitlist updates, in one place', with parent and centre sign-up buttons and an Ask CareQ assistant button",
 					},
+				},
+				{
+					id: "llm-judge-uncertainty",
+					title: "MEng thesis: LLM-as-a-Judge Uncertainty Quantification",
+					icon: "magnifying-glass",
+					rightLabel: "Research · Trustworthy AI",
+					summary:
+						"Testing whether an AI safety judge's uncertainty can show when its verdict is wrong.",
+					cardTags: ["Python", "Hugging Face", "scikit-learn"],
+					cardImage: "/assets/judge1.png",
+					description:
+						"LLMs are increasingly used to judge whether content is safe, but how do you know when the judge itself is wrong? For my MEng research at TMU's Trustworthy AI Lab, I built a Python framework that samples a judge 10 times per input and tests whether disagreement between the samples predicts its mistakes. I compared 14 uncertainty methods across six safety datasets and four judge models. Methods that compare explanations by entailment or word overlap work well on some datasets, but ACSE, an embedding-based method, stays near chance on all six, because the judge's explanations look almost identical to its encoder. Most errors also happen when all 10 samples agree, so consistency alone cannot catch them.",
+					media: {
+						src: "/assets/judge.png",
+						alt: "Pipeline diagram: an input goes to a judge model sampled n times, each output has a verdict and an explanation. Verdicts are aggregated by majority vote; explanations go to an uncertainty estimator that produces an uncertainty score. Both are evaluated against ground truth by how well the score separates judge errors from correct verdicts (AUROC).",
+						caption: "How the framework works (click to enlarge)",
+					},
+					note: "AUROC measures how well a score separates wrong verdicts from correct ones: 0.5 is a coin flip, 1.0 is perfect.",
+					keyResult:
+						"Best AUROC 0.896 on ToxicChat · ACSE 0.51–0.55 on all six datasets",
+					chart: {
+						title: "AUROC on ToxicChat (best method per family)",
+						ariaLabel:
+							"Horizontal bar chart of cross-validated PR-AUC: logistic regression 0.459, XGBoost 0.865, LightGBM 0.862, compared with an always-no-failure baseline at 0.034",
+						baselineValue: 0.5,
+						baselineLabel: "coin flip",
+						bars: [
+							{ label: "Lexical", value: 0.895, displayValue: "0.895" },
+							{ label: "NLI", value: 0.817, displayValue: "0.817" },
+							{
+								label: "ACSE",
+								value: 0.513,
+								displayValue: "0.513",
+								muted: true,
+							},
+						],
+					},
+					tags: [
+						"Python",
+						"Hugging Face Transformers",
+						"Sentence-Transformers",
+						"scikit-learn",
+						"Uncertainty quantification",
+						"LLM evaluation",
+					],
+					href: "https://github.com/nashira26/Judge-UQ",
 				},
 				{
 					id: "predictive-maintenance",
@@ -464,69 +519,6 @@ export const SITE_CONTENT = {
 						"https://pm-api-285367623589.northamerica-northeast2.run.app/docs",
 				},
 				{
-					id: "llm-judge-uncertainty",
-					title: "MEng thesis: LLM-as-a-Judge Uncertainty Quantification",
-					icon: "magnifying-glass",
-					rightLabel: "research",
-					summary:
-						"Testing whether an AI safety judge's uncertainty can show when its verdict is wrong.",
-					cardTags: ["Python", "Hugging Face", "scikit-learn"],
-					description:
-						"LLMs are increasingly used to judge whether content is safe, but how do you know when the judge itself is wrong? For my MEng research at TMU's Trustworthy AI Lab, I built a Python framework that samples a judge 10 times per input and tests whether disagreement between the samples predicts its mistakes. I compared 14 uncertainty methods across six safety datasets and four judge models. Methods that compare explanations by entailment or word overlap work well on some datasets, but ACSE, an embedding-based method, stays near chance on all six, because the judge's explanations look almost identical to its encoder. Most errors also happen when all 10 samples agree, so consistency alone cannot catch them.",
-					media: {
-						src: "/assets/judge.png",
-						alt: "Pipeline diagram: an input goes to a judge model sampled n times, each output has a verdict and an explanation. Verdicts are aggregated by majority vote; explanations go to an uncertainty estimator that produces an uncertainty score. Both are evaluated against ground truth by how well the score separates judge errors from correct verdicts (AUROC).",
-						caption: "How the framework works (click to enlarge)",
-					},
-					note: "AUROC measures how well a score separates wrong verdicts from correct ones: 0.5 is a coin flip, 1.0 is perfect.",
-					keyResult:
-						"Best AUROC 0.896 on ToxicChat · ACSE 0.51–0.55 on all six datasets",
-					chart: {
-						title: "AUROC on ToxicChat (best method per family)",
-						ariaLabel:
-							"Horizontal bar chart of cross-validated PR-AUC: logistic regression 0.459, XGBoost 0.865, LightGBM 0.862, compared with an always-no-failure baseline at 0.034",
-						baselineValue: 0.5,
-						baselineLabel: "coin flip",
-						bars: [
-							{ label: "Lexical", value: 0.895, displayValue: "0.895" },
-							{ label: "NLI", value: 0.817, displayValue: "0.817" },
-							{
-								label: "ACSE",
-								value: 0.513,
-								displayValue: "0.513",
-								muted: true,
-							},
-						],
-					},
-					tags: [
-						"Python",
-						"Hugging Face Transformers",
-						"Sentence-Transformers",
-						"scikit-learn",
-						"Uncertainty quantification",
-						"LLM evaluation",
-					],
-					href: "https://github.com/nashira26/Judge-UQ",
-				},
-				{
-					id: "ai-web-form-agent",
-					title: "AI Web-Form Agent",
-					icon: "robot-hand",
-					rightLabel: "AI agent",
-					summary:
-						"An AI agent that fills and submits web forms in a real browser, and checks its own work.",
-					description:
-						"Most form-filling bots break when a page changes. This one looks at the page first. Gemini drives a real Playwright browser through tool calls in an observe-and-act loop, working from a short list of what's on screen rather than hardcoded selectors. It doesn't take its own word for it: every filled value is read back, and a run only counts when the page shows a confirmation. It runs from the command line, an HTTP API with input validation, or a scheduler that prevents overlapping runs.",
-
-					media: {
-						src: "/assets/webform.gif",
-						alt: "Screen recording of the agent filling in a medical information form in a browser, section by section",
-						caption: "The agent filling in a form on its own",
-					},
-					tags: ["TypeScript", "Node.js", "Gemini API", "Playwright"],
-					href: "https://github.com/nashira26/Web-form-agent",
-				},
-				{
 					id: "emotion-conditioned-dialogue",
 					title: "Emotion-Conditioned Dialogue Generation",
 					icon: "speech-bubble",
@@ -574,13 +566,37 @@ export const SITE_CONTENT = {
 					paperHref: "/assets/EmoCon.pdf",
 					paperLabel: "Read the report (PDF) ↗",
 				},
+			],
+
+			// Collapsed under "More projects" (still opened from Skills by id)
+			moreLabel: "More projects",
+			moreItems: [
+				{
+					id: "ai-web-form-agent",
+					title: "AI Web-Form Agent",
+					icon: "robot-hand",
+					rightLabel: "AI agent",
+					summary:
+						"An AI agent that fills and submits web forms in a real browser, and checks its own work.",
+					description:
+						"Most form-filling bots break when a page changes. This one looks at the page first. Gemini drives a real Playwright browser through tool calls in an observe-and-act loop, working from a short list of what's on screen rather than hardcoded selectors. It doesn't take its own word for it: every filled value is read back, and a run only counts when the page shows a confirmation. It runs from the command line, an HTTP API with input validation, or a scheduler that prevents overlapping runs.",
+
+					media: {
+						src: "/assets/webform.gif",
+						alt: "Screen recording of the agent filling in a medical information form in a browser, section by section",
+						caption: "The agent filling in a form on its own",
+					},
+					tags: ["TypeScript", "Node.js", "Gemini API", "Playwright"],
+					href: "https://github.com/nashira26/Web-form-agent",
+				},
+
 				{
 					id: "adversarial-robustness-fl",
 					title: "Adversarial Robustness in Federated Learning",
 					icon: "lock",
 					rightLabel: "privacy · security",
 					summary:
-						"Testing how private federated learning holds up against adversarial attacks.",
+						"Testing how private federated learning holds up against adversarial attacks, in human activity recognition devices.",
 					cardTags: ["PyTorch", "Opacus", "DP-SGD"],
 					description:
 						"Federated learning keeps phone sensor data on the device, but can the model still be fooled? I trained a 1D CNN for human activity recognition across 10 simulated clients with FedAvg, added DP-SGD clipping and noise with Opacus, and attacked it with white-box PGD. Adding DP-SGD made the model much easier to fool, and federated adversarial training won back part of that robustness. I also learned the hard way that a noise level is not a privacy budget: I had labelled my runs by ε, but computing it properly afterwards showed the noise was far too small for any real privacy guarantee.",
@@ -644,9 +660,9 @@ export const SITE_CONTENT = {
 				},
 				{
 					id: "pcb-defect-segmentation",
-					title: "PCB Defect Segmentation",
+					title: "U-Net based PCB Defect Segmentation",
 					icon: "circuit-board",
-					rightLabel: "computer vision",
+					rightLabel: "computer vision · U-Net",
 					summary:
 						"A computer vision system that finds and segments defects on printed circuit boards.",
 					description:
@@ -803,14 +819,6 @@ export const SITE_CONTENT = {
 					href: "https://drive.google.com/file/d/1VKw5HYxkyPbV4gzCgKJbRvljbmPSBRU_/view?usp=sharing",
 				},
 				{
-					id: "aws-cloud-practitioner",
-					title: "AWS Cloud Practitioner Essentials",
-					issuer: "edX",
-					start: "2023-07",
-					end: "2023-07",
-					href: "https://courses.edx.org/certificates/3cbd68a7e7bf43c78033200abb0e20d2",
-				},
-				{
 					id: "agile-scrum",
 					title: "Agile and Scrum Fundamentals",
 					issuer: "IBM via edX",
@@ -819,8 +827,16 @@ export const SITE_CONTENT = {
 					href: "https://courses.edx.org/certificates/70ead67c5efc43608284fce335249e8a",
 				},
 				{
+					id: "aws-cloud-practitioner",
+					title: "AWS Cloud Practitioner Essentials",
+					issuer: "edX",
+					start: "2023-07",
+					end: "2023-07",
+					href: "https://courses.edx.org/certificates/3cbd68a7e7bf43c78033200abb0e20d2",
+				},
+				{
 					id: "sliit-ai-ml-engineer",
-					title: "AI/ML Engineer (Stage 1 & Stage 2)",
+					title: "AI/ML Engineer Programme (Stage 1 & Stage 2)",
 					issuer: "SLIIT",
 					start: "2024-09",
 					end: "2025-01",
@@ -1142,11 +1158,6 @@ export const SITE_CONTENT = {
 				label: "LinkedIn",
 				href: "https://www.linkedin.com/in/nashira-nasrudeen/",
 				icon: "linkedin",
-			},
-			{
-				label: "Instagram",
-				href: "https://www.instagram.com/_naashira_/",
-				icon: "instagram",
 			},
 		] satisfies FooterIconLink[],
 	},

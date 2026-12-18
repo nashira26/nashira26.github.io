@@ -1,4 +1,5 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { motion } from "motion/react";
 import {
 	AccentId,
 	ExpandableShelf,
@@ -14,6 +15,10 @@ import { ToolboxSection } from "./components/ToolboxSection";
 import { ProjectGrid } from "./components/ProjectGrid";
 import { PathTimeline } from "./components/PathTimeline";
 import { ContactDialog } from "./components/ContactDialog";
+import { useEntranceReveal } from "./hooks/useEntranceReveal";
+import { AmbientBackground } from "./components/AmbientBackground";
+import { PointerTrail } from "./components/PointerTrail";
+import { LineIcon } from "./components/LineIcon";
 
 const THEME_STORAGE_KEY = "nashira-theme";
 // The site uses one fixed accent colour (the picker is hidden).
@@ -38,13 +43,13 @@ const CURRENT_WORK_SHELF: ExpandableShelf = {
 };
 
 function getInitialTheme(): boolean {
-	if (typeof window === "undefined") return false;
+	if (typeof window === "undefined") return true;
 	try {
 		const saved = localStorage.getItem(THEME_STORAGE_KEY);
-		// New visitors always start in light; only a saved toggle choice changes that.
-		return saved === "dark";
+		// New visitors start in dark; only a saved "light" toggle choice changes that.
+		return saved !== "light";
 	} catch {
-		return false;
+		return true;
 	}
 }
 
@@ -55,8 +60,12 @@ export default function App() {
 		SITE_CONTENT.nav[0].id
 	);
 	const [openProjectId, setOpenProjectId] = useState<string | null>(null);
+	// Top bar gets a slightly stronger backdrop once content scrolls under it
+	const [scrolled, setScrolled] = useState(false);
 	const [contactOpen, setContactOpen] = useState(false);
 	const closeContact = useCallback(() => setContactOpen(false), []);
+	// Hero entrance: staggered once on page load (steps are 0, 1, 2, ...)
+	const reveal = useEntranceReveal();
 
 	// Styled browser console greeting on initial page load
 	useEffect(() => {
@@ -64,19 +73,31 @@ export default function App() {
 			hasLoggedConsoleGreeting = true;
 			console.log(
 				`%c${SITE_CONTENT.consoleGreeting}`,
-				"color: #2A67A5; background: #F8F4E6; border: 1px solid #E5DCBD; border-radius: 6px; padding: 6px 10px; font-family: monospace; font-size: 13px; font-weight: 600;"
+				"color: #3CC8D6; background: #111518; border: 1px solid #2F3A3F; border-radius: 6px; padding: 6px 10px; font-family: monospace; font-size: 13px; font-weight: 600;"
 			);
 		}
 	}, []);
 
-	// Sync dark mode class on <html>
+	// Sync dark mode class on <html>. On a toggle (not the first render), colours
+	// ease across briefly via .theme-transition, unless reduced motion is on.
+	const isFirstThemeSync = useRef(true);
 	useEffect(() => {
 		const root = document.documentElement;
-		if (isDark) {
-			root.classList.add("dark");
-		} else {
-			root.classList.remove("dark");
-		}
+		const animate =
+			!isFirstThemeSync.current &&
+			!window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+		isFirstThemeSync.current = false;
+		if (animate) root.classList.add("theme-transition");
+		root.classList.toggle("dark", isDark);
+		if (!animate) return;
+		const timer = window.setTimeout(
+			() => root.classList.remove("theme-transition"),
+			300
+		);
+		return () => {
+			window.clearTimeout(timer);
+			root.classList.remove("theme-transition");
+		};
 	}, [isDark]);
 
 	// Sync accent attribute on <html>
@@ -90,6 +111,7 @@ export default function App() {
 		let ticking = false;
 
 		const updateActiveOnScroll = () => {
+			setScrolled(window.scrollY > 8);
 			const elements = sectionIds
 				.map((id) => document.getElementById(id))
 				.filter((el): el is HTMLElement => el !== null)
@@ -185,40 +207,70 @@ export default function App() {
 				onSelectSection={setActiveSection}
 				isDark={isDark}
 				onToggleTheme={handleToggleTheme}
+				scrolled={scrolled}
 			/>
 
 			<div className="flex-1 min-w-0">
 				<main className="w-full pb-8 desk:pb-12">
-					{/* 01 Hero: light and editorial */}
-					<div className="band">
+					{/* 01 Hero: light and editorial, centred, over slow drifting shapes */}
+					<div className="band ambient-band">
+					<AmbientBackground variant="hero" />
+					<PointerTrail />
 					<div className="band-inner">
-					<header className="pt-12 pb-14 desk:pt-20 desk:pb-20">
-						<p className="font-mono text-[14px] text-[var(--text-muted)]">
+					<header className="min-h-[min(calc(100svh-60px),760px)] flex flex-col items-center justify-center text-center py-14 desk:py-20">
+						<motion.p
+							{...reveal(0)}
+							className="font-mono text-[14px] text-[var(--text-muted)]">
 							{hero.greeting}
-						</p>
+						</motion.p>
 
-						<h1 className="mt-2 font-display text-[2.75rem] sm:text-[3.75rem] desk:text-[4.5rem] font-bold tracking-[-0.03em] text-[var(--text)] leading-[1.02]">
+						<motion.h1
+							{...reveal(1)}
+							className="mt-2 font-display text-[2.75rem] sm:text-[3.75rem] desk:text-[4.5rem] font-bold tracking-[-0.03em] text-[var(--text)] leading-[1.02]">
 							<span className="name-highlight">{hero.name}</span>
-						</h1>
+						</motion.h1>
 
-						<p className="mt-2 flex items-center gap-1.5 font-mono text-[13.5px] text-[var(--text-muted)]">
-							<PixelIcon name="map-pin" className="w-3.5 h-3.5 shrink-0" />
-							<span>{hero.location}</span>
-						</p>
+						{/* Credentials: side by side with a hairline divider on wider screens, stacked on phones */}
+						<motion.ul
+							{...reveal(2)}
+							className="mt-7 grid sm:grid-cols-2 gap-y-5 sm:gap-y-0 max-w-[680px] w-full">
+							{hero.credentials.map((c, i) => (
+								<li
+									key={c.title}
+									className={`px-4 sm:px-6 ${
+										i > 0 ? "sm:border-l sm:border-[var(--border)]" : ""
+									}`}>
+									<p className="font-display font-semibold text-[1.5rem] sm:text-[1.7rem] leading-[1.2] tracking-[-0.015em] text-[var(--text)]">
+										{c.title}
+									</p>
+									<p className="mt-1.5 text-[14px] sm:text-[15px] leading-[1.5] text-balance text-[var(--text-muted)]">
+										{c.detail}
+									</p>
+								</li>
+							))}
+						</motion.ul>
 
-						<p className="mt-6 text-[1.1rem] sm:text-[1.2rem] leading-[1.6] max-w-[620px] text-[var(--text)]">
-							{hero.intro}
-						</p>
+						{/* Location and availability share one centred row; it wraps to two lines on narrow screens */}
+						<motion.div
+							{...reveal(3)}
+							className="mt-7 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[var(--text-muted)]">
+							<p className="flex items-center gap-1.5 font-mono text-[13.5px]">
+								<PixelIcon name="map-pin" className="w-3.5 h-3.5 shrink-0" />
+								<span>{hero.location}</span>
+							</p>
+							{/* Dot sits inline with the text, so it stays beside the first word when the line wraps */}
+							<p className="text-[14px] text-balance">
+								<span
+									aria-hidden="true"
+									className="inline-block align-middle mr-2 -mt-0.5 w-2 h-2 rounded-full bg-[var(--pop)] availability-dot"
+								/>
+								{hero.availability}
+							</p>
+						</motion.div>
 
-						<p className="mt-3.5 inline-flex items-center gap-2 text-[14px] text-[var(--text-muted)]">
-							<span
-								aria-hidden="true"
-								className="w-2 h-2 rounded-full bg-[var(--pop)] availability-dot shrink-0"
-							/>
-							<span>{hero.availability}</span>
-						</p>
-
-						<div className="mt-5 flex flex-wrap items-center gap-3">
+						<motion.div
+							{...reveal(4)}
+							className="mt-7 flex flex-wrap items-center justify-center gap-3">
 							<button
 								type="button"
 								aria-haspopup="dialog"
@@ -234,13 +286,14 @@ export default function App() {
 								className="inline-flex items-center justify-center rounded-[8px] border border-[var(--border)] bg-transparent text-[var(--text)] font-medium text-[15px] px-4 py-2 transition-colors duration-150 hover:bg-[var(--pop-soft)] hover:border-[var(--pop)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] whitespace-nowrap">
 								{hero.secondaryCta.label}
 							</a>
-						</div>
+						</motion.div>
 					</header>
 					</div>
 					</div>
 
-					{/* 02 Background: soft sage band */}
-					<div className="band band-soft">
+					{/* 02 Background: soft band */}
+					<div className="band band-soft trail-band">
+					<PointerTrail />
 					<div className="band-inner">
 					{/* My path: experience (left) and education (right) on one timeline */}
 					<PathTimeline
@@ -256,7 +309,9 @@ export default function App() {
 					</div>
 
 					{/* 03 Selected work: dark showcase */}
-					<div className="band band-dark">
+					<div className="band band-dark ambient-band">
+					<AmbientBackground variant="projects" />
+					<PointerTrail />
 					<div className="band-inner">
 					<ProjectGrid
 						shelf={shelves.projects}
@@ -267,7 +322,8 @@ export default function App() {
 					</div>
 
 					{/* 04 Skills, current work and achievements: light */}
-					<div className="band">
+					<div className="band trail-band">
+					<PointerTrail />
 					<div className="band-inner">
 
 					{/* Toolbox: tabs by group; each tool shows where it was used */}
@@ -278,7 +334,10 @@ export default function App() {
 						description={shelves.toolbox.description}
 						groups={shelves.toolbox.groups}
 						alsoUsedIn={shelves.toolbox.alsoUsedIn}
-						projects={shelves.projects.items}
+						projects={[
+							...shelves.projects.items,
+							...shelves.projects.moreItems,
+						]}
 						experience={shelves.experience.items}
 						onOpenProject={setOpenProjectId}
 						onGoToPath={() =>
@@ -318,10 +377,14 @@ export default function App() {
 					</div>
 					</div>
 
-					{/* 05 Off the clock: soft sage band */}
-					<div className="band band-soft">
+					{/* 05 Off the clock: soft band */}
+					<div className="band band-soft trail-band">
+					<PointerTrail />
 					<div className="band-inner">
-					<ShelfCardList shelf={shelves.offTheClock} />
+					<ShelfCardList
+						shelf={shelves.offTheClock}
+						itemIcon={(item) => <LineIcon name={item.icon} />}
+					/>
 					</div>
 					</div>
 

@@ -31,7 +31,8 @@ export const AchievementsSection: React.FC<AchievementsSectionProps> = ({
 		[shelf.items]
 	);
 	const featured = sorted.filter((it) => it.accentBadge);
-	const certs = sorted.filter((it) => !it.accentBadge);
+	// Certifications keep the order they are written in content.ts.
+	const certs = shelf.items.filter((it) => !it.accentBadge);
 	const visibleCerts = showAll ? certs : certs.slice(0, initialCount);
 
 	return (
