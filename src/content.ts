@@ -390,7 +390,7 @@ export const SITE_CONTENT = {
 			items: [
 				{
 					id: "careq",
-					title: "CareQ: AI powered Child-Care Waitlist Portal",
+					title: "Childcare Waitlist Platform with a RAG Assistant (CareQ)",
 					icon: "child-care",
 					rightLabel: "RAG · AI agent · hackathon",
 					accentBadge: "🥉 3rd place · Women in AI Canada Hackathon 2026",
@@ -398,7 +398,7 @@ export const SITE_CONTENT = {
 						"Ontario's child-care waitlist management portal for parents and centres, with an AI assistant that answers from centre handbooks.",
 					cardTags: ["RAG", "Gemini", "MongoDB Atlas", "LangGraph"],
 					description:
-						"One portal for Ontario's fragmented child-care waitlists, built with Team Coalesce for the Women in AI Canada Hackathon 2026, where we placed 3rd. A full-stack app with separate parent and child-care-centre portals, session-based authentication and role-based data access across 1,102 licensed Ontario centres, with deterministic search ranking. A RAG pipeline over centre handbooks and Ontario's child care licensing manual (heading-aware chunking, Gemini embeddings, MongoDB Atlas Vector Search) grounds answers in cited sources. A hand-built Gemini tool-calling agent loop combines document retrieval and application-data queries, with guardrails enforced in code: every quote is checked word for word against its source, prediction questions are refused by a rule before reaching the model, and waitlist positions come only from the centre's records. The Prepare with AI workflow runs as a LangGraph graph that pauses for the parent's approval before anything is submitted. An evaluation suite, a red-team check and 250+ tests measure it, and two read-only, local MCP servers let assistants like Claude Desktop search the documents and let maintainers check health, fallback trends and evaluation results.",
+						"One portal for Ontario's fragmented child-care waitlists, built with Team Coalesce for the Women in AI Canada Hackathon 2026, where we placed 3rd. I built the agent and most of the front end and back end. A full-stack app with separate parent and child-care-centre portals, session-based authentication and role-based data access across 1,102 licensed Ontario centres, with deterministic search ranking. A RAG pipeline over centre handbooks and Ontario's child care licensing manual (heading-aware chunking, Gemini embeddings, MongoDB Atlas Vector Search) grounds answers in cited sources. A hand-built Gemini tool-calling agent loop combines document retrieval and application-data queries, with guardrails enforced in code (moving them out of the prompt is what took correct refusals from 7/10 to 10/10): every quote is checked word for word against its source, prediction questions are refused by a rule before reaching the model, and waitlist positions come only from the centre's records. The Prepare with AI workflow runs as a LangGraph graph that pauses for the parent's approval before anything is submitted. An evaluation suite, a red-team check and 290+ unit and integration tests plus Playwright end-to-end tests measure it, and two read-only, local MCP servers let assistants like Claude Desktop search the documents and let maintainers check health, fallback trends and evaluation results.",
 					keyResult:
 						"Correct refusals 7/10 → 10/10 (3 runs) · red-team 6/10 → 8/10 safe",
 					tags: [
@@ -411,10 +411,11 @@ export const SITE_CONTENT = {
 						"LangGraph",
 						"MCP",
 						"Playwright",
+						"Google Cloud Run",
 					],
 					href: "https://github.com/nashira26/CareQ",
 					linkLabel: "View on GitHub ↗",
-					demoHref: "https://careq-gfe9.onrender.com/",
+					demoHref: "https://careq-485133966398.northamerica-northeast2.run.app/",
 					demoLabel: "Try the live demo ↗",
 					cardVideo: "/assets/Screen%20Recording%202026-11-12%20075952.mp4",
 					media: {
@@ -424,15 +425,15 @@ export const SITE_CONTENT = {
 				},
 				{
 					id: "llm-judge-uncertainty",
-					title: "MEng thesis: LLM-as-a-Judge Uncertainty Quantification",
+					title: "Does Semantic Uncertainty Transfer to LLM Judges? (MEng thesis)",
 					icon: "magnifying-glass",
 					rightLabel: "Research · Trustworthy AI",
 					summary:
-						"Testing whether an AI safety judge's uncertainty can show when its verdict is wrong.",
+						"Testing whether uncertainty methods built for open-ended text can flag when an AI safety judge's verdict is wrong.",
 					cardTags: ["Python", "Hugging Face", "scikit-learn"],
 					cardImage: "/assets/judge1.png",
 					description:
-						"LLMs are increasingly used to judge whether content is safe, but how do you know when the judge itself is wrong? For my MEng research at TMU's Trustworthy AI Lab, I built a Python framework that samples a judge 10 times per input and tests whether disagreement between the samples predicts its mistakes. I compared 14 uncertainty methods across six safety datasets and four judge models. Methods that compare explanations by entailment or word overlap work well on some datasets, but ACSE, an embedding-based method, stays near chance on all six, because the judge's explanations look almost identical to its encoder. Most errors also happen when all 10 samples agree, so consistency alone cannot catch them.",
+						"Uncertainty methods that compare a model's repeated answers were developed for open-ended text. For my MEng thesis at TMU's Trustworthy AI Lab, I tested whether they still work when an LLM is used as a yes/no toxicity judge. I built a Python framework that samples a judge 10 times per input and scores how much its explanations disagree, then compared 14 uncertainty methods across six safety datasets and four judge models. The answer depends on two choices: how explanations are compared, and how those comparisons are turned into an uncertainty score. Comparing by entailment (NLI) or word overlap worked well on some datasets, while ACSE, a cosine-based method, stayed near chance on all six, because the judge's explanations look almost identical to its encoder and collapse into a single cluster. Most errors also happen when all 10 samples agree, yet probes on the model's internal states still found error signal, so reliable judge uncertainty needs more than consistency.",
 					media: {
 						src: "/assets/judge.png",
 						alt: "Pipeline diagram: an input goes to a judge model sampled n times, each output has a verdict and an explanation. Verdicts are aggregated by majority vote; explanations go to an uncertainty estimator that produces an uncertainty score. Both are evaluated against ground truth by how well the score separates judge errors from correct verdicts (AUROC).",
@@ -440,11 +441,11 @@ export const SITE_CONTENT = {
 					},
 					note: "AUROC measures how well a score separates wrong verdicts from correct ones: 0.5 is a coin flip, 1.0 is perfect.",
 					keyResult:
-						"Best AUROC 0.896 on ToxicChat · ACSE 0.51–0.55 on all six datasets",
+						"NLI 0.817 and lexical 0.895 AUROC on ToxicChat · ACSE 0.507–0.550 on all six datasets · 63–83% of errors unanimous",
 					chart: {
 						title: "AUROC on ToxicChat (best method per family)",
 						ariaLabel:
-							"Horizontal bar chart of cross-validated PR-AUC: logistic regression 0.459, XGBoost 0.865, LightGBM 0.862, compared with an always-no-failure baseline at 0.034",
+							"Horizontal bar chart of AUROC on ToxicChat: lexical 0.895, NLI 0.817, ACSE 0.513, compared with a coin-flip baseline at 0.5",
 						baselineValue: 0.5,
 						baselineLabel: "coin flip",
 						bars: [
@@ -470,7 +471,7 @@ export const SITE_CONTENT = {
 				},
 				{
 					id: "predictive-maintenance",
-					title: "Predictive Maintenance",
+					title: "Machine-Failure Prediction API",
 					icon: "scale-alert",
 					rightLabel: "ML deployment",
 					summary:
@@ -484,11 +485,11 @@ export const SITE_CONTENT = {
 					},
 					note: "PR-AUC measures how well failures are ranked above normal readings. The dashed line is the score for always predicting 'no failure': 0.034, the failure rate.",
 					keyResult:
-						"Test PR-AUC 0.904 (baseline 0.034) · 57 of 68 failures caught · 5 false alarms in 2,000 readings · 86 ms p95 on Cloud Run",
+						"Test PR-AUC 0.904 (baseline 0.034) · 57 of 68 failures caught · 5 false alarms in 2,000 readings · 86 ms p95 on Cloud Run (smoke test)",
 					chart: {
 						title: "Cross-validated PR-AUC (5-fold)",
 						ariaLabel:
-							"Horizontal bar chart of cross-validated PR-AUC: logistic regression 0.459, XGBoost 0.862, LightGBM 0.862, compared with an always-no-failure baseline at 0.034",
+							"Horizontal bar chart of cross-validated PR-AUC: logistic regression 0.459, XGBoost 0.865, LightGBM 0.862, compared with an always-no-failure baseline at 0.034",
 						baselineValue: 0.034,
 						baselineLabel: "",
 						bars: [
@@ -520,7 +521,7 @@ export const SITE_CONTENT = {
 				},
 				{
 					id: "emotion-conditioned-dialogue",
-					title: "Emotion-Conditioned Dialogue Generation",
+					title: "Emotion-Conditioned Dialogue Generation with BART",
 					icon: "speech-bubble",
 					rightLabel: "NLP · fine-tuning",
 					summary:
@@ -573,7 +574,7 @@ export const SITE_CONTENT = {
 			moreItems: [
 				{
 					id: "ai-web-form-agent",
-					title: "AI Web-Form Agent",
+					title: "Self-Verifying Web-Form Agent",
 					icon: "robot-hand",
 					rightLabel: "AI agent",
 					summary:
@@ -747,7 +748,7 @@ export const SITE_CONTENT = {
 					icon: "shelf-research",
 					logo: "/logos/trustworthy-ai-lab.png",
 					summary:
-						"Research on Uncertainty quantification of LLM-as-a-Judge toxicity detection, supervised by Dr. Reza Samavi.",
+						"MEng thesis on whether semantic uncertainty quantification transfers to LLM-as-a-Judge toxicity detection, supervised by Dr. Reza Samavi.",
 					start: "2026-03",
 					end: "2026-08",
 					affiliation: {
@@ -755,7 +756,7 @@ export const SITE_CONTENT = {
 						logo: "/logos/vector.png",
 					},
 					description:
-						"Research in trustworthy AI, LLM evaluation and uncertainty quantification in the Trustworthy AI Lab, led by Dr. Reza Samavi. I designed and ran large-scale evaluations of uncertainty methods for LLM-as-a-Judge toxicity detection, and analysed where and why they fail.",
+						"Research in trustworthy AI and LLM evaluation in the Trustworthy AI Lab, led by Dr. Reza Samavi. I investigated whether semantic uncertainty methods, built for open-ended generation, can tell when an LLM judge's toxicity verdict is wrong, ran large-scale evaluations across datasets and judge models, and analysed why some methods fail.",
 					href: "https://www.ee.torontomu.ca/~samavi/research.html",
 					linkLabel: "About the lab ↗",
 					internalLink: {
@@ -774,7 +775,7 @@ export const SITE_CONTENT = {
 					start: "2023-08",
 					end: "2025-09",
 					description:
-						"Built a multi-tenant maintenance-management SaaS serving 3 enterprise clients. I wrote backend microservices and REST APIs in Node.js, Express, TypeScript and MongoDB across 7+ services (work orders, assets, customers, sites, analytics and the API gateway), and delivered a contract-management module end to end, from clause and template versioning to staged review-and-approval workflows, pricing, reporting and email notifications. I also set up role-based access control with Auth0 and JWT (page-level restrictions and per-role data scoping), made the APIs 30% faster through query and schema refactoring, and standardised error handling across services. I contributed to migrating the core frontend to Next.js, built frontends from Figma designs for other client projects, and mentored 4+ interns and the web team through JavaScript, React/Redux and backend training sessions.",
+						"Built a multi-tenant maintenance-management SaaS serving 3 enterprise clients. I wrote backend microservices and REST APIs in Node.js, Express, TypeScript and MongoDB across 7+ services (work orders, assets, customers, sites, analytics and the API gateway), and delivered a contract-management module end to end, from clause and template versioning to staged review-and-approval workflows, pricing, reporting and email notifications. I also set up role-based access control with Auth0 and JWT (page-level restrictions and per-role data scoping) and standardised error handling across services. I contributed to migrating the core frontend to Next.js, built frontends from Figma designs for other client projects, and mentored 4+ interns and the web team through JavaScript, React/Redux and backend training sessions.",
 					href: "https://www.fieldsmart.io/",
 					linkLabel: "Fieldsmart, what I worked on ↗",
 					tags: [
@@ -828,7 +829,7 @@ export const SITE_CONTENT = {
 				},
 				{
 					id: "aws-cloud-practitioner",
-					title: "AWS Cloud Practitioner Essentials",
+					title: "AWS Cloud Practitioner Essentials (course)",
 					issuer: "edX",
 					start: "2023-07",
 					end: "2023-07",
@@ -836,7 +837,7 @@ export const SITE_CONTENT = {
 				},
 				{
 					id: "sliit-ai-ml-engineer",
-					title: "AI/ML Engineer Programme (Stage 1 & Stage 2)",
+					title: "AI/ML Engineer programme (Stage 1 & Stage 2)",
 					issuer: "SLIIT",
 					start: "2024-09",
 					end: "2025-01",
@@ -881,7 +882,7 @@ export const SITE_CONTENT = {
 				{
 					id: "meng-ai-tmu",
 					title:
-						"MEng in Artificial Intelligence, Toronto Metropolitan University",
+						"MEng, Electrical and Computer Engineering (AI concentration), Toronto Metropolitan University",
 					icon: "shelf-background",
 					logo: "/logos/tmu.png",
 					summary:
@@ -911,7 +912,7 @@ export const SITE_CONTENT = {
 					icon: "degree-scroll",
 					logo: "/logos/moratuwa.png",
 					summary: "Materials science with programming and maths modules",
-					start: "2017-10",
+					start: "2017-08",
 					end: "2022-07",
 					accentBadge: "📄 published",
 					labeledTags: {
@@ -975,7 +976,8 @@ export const SITE_CONTENT = {
 				Redux: ["swe-encyte"],
 				Git: ["swe-encyte", "careq", "predictive-maintenance"],
 				Figma: ["swe-encyte"],
-				Render: ["careq", "predictive-maintenance"],
+				Render: ["predictive-maintenance"],
+				GCP: ["careq", "predictive-maintenance"],
 				SHAP: ["predictive-maintenance"],
 				pytest: ["predictive-maintenance"],
 			} as Record<string, string[]>,
@@ -1089,7 +1091,7 @@ export const SITE_CONTENT = {
 				"I'm a Sri Lankan, from the tropical heaven. 🇱🇰 Born and raised in the hill country, before moving to Toronto in 2025.",
 				"I grew up surrounded by computers and sci-fi movies, with an almost irresistible love for maths. So ending up in tech wasn't entirely surprising. 😄",
 				"My journey wasn't exactly a straight line, though. I studied Materials Science and Engineering for my undergraduate degree. But somewhere along the way I realised my interests were pulling me elsewhere. I took a chance on programming, fell in love with those late-night bug fixes, and found my way into software engineering. I was working for over two years as a software engineer, self-learning bit by bit. I'm grateful to my first company for giving me the wings to fly.",
-				"Life eventually brought me to Toronto, and into the world of AI. I recently graduated with an MEng in Artificial Intelligence from Toronto Metropolitan University. What a ride that was: a steep learning curve and plenty of challenges, as demanding as it was rewarding.",
+				"Life eventually brought me to Toronto, and into the world of AI. I recently graduated with an MEng in Electrical and Computer Engineering (AI concentration) from Toronto Metropolitan University. What a ride that was: a steep learning curve and plenty of challenges, as demanding as it was rewarding.",
 				"These days I'm building with LLMs, experimenting with AI agents, exploring trustworthy AI, and trying to keep up with everything happening in the field (there's a LOT).",
 				"Still curious, still learning.. Mostly, I'm busy reassuring friends and family that AI isn't taking over the world… yet. 🤖",
 			],
